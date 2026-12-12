@@ -82,7 +82,7 @@ paths:
       description: Retorna el Pdf
       operationId: getInvoicePdf
       requestBody:
-        $ref: "#/components/requestBodies/Invoice"
+        $ref: "#/components/requestBodies/InvoicePdf"
       responses:
         "200":
           description: Operacion exitosa
@@ -185,7 +185,7 @@ paths:
       description: Retorna el PDF
       operationId: getNotePdf
       requestBody:
-        $ref: "#/components/requestBodies/Invoice"
+        $ref: "#/components/requestBodies/NotePdf"
       responses:
         "200":
           description: Operacion exitosa
@@ -866,6 +866,24 @@ components:
             $ref: "#/components/schemas/Invoice"
       description: Comprobante
       required: true
+    InvoicePdf:
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/Invoice"
+              - $ref: "#/components/schemas/PdfOptions"
+      description: Comprobante y opciones del PDF
+      required: true
+    NotePdf:
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/Note"
+              - $ref: "#/components/schemas/PdfOptions"
+      description: Comprobante y opciones del PDF
+      required: true
     Summary:
       content:
         application/json:
@@ -915,6 +933,28 @@ components:
       in: query
       description: Api Token
   schemas:
+    PdfOptions:
+      type: object
+      properties:
+        parameters:
+          type: object
+          description: Opciones del PDF, se envían junto a los datos del comprobante.
+          properties:
+            user:
+              type: object
+              properties:
+                extras:
+                  type: array
+                  description: Filas adicionales que se muestran al final del PDF (ejm. vendedor, orden de compra).
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Vendedor
+                      value:
+                        type: string
+                        example: Juan Pérez
     Address:
       type: object
       properties:
