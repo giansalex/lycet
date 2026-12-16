@@ -142,5 +142,15 @@ services:
         arguments:
             $token: '%token%'
 
+    App\OpenApi\OpenApiGenerator:
+        arguments:
+            $metadataFactory: '@jms_serializer.metadata_factory'
+            $serializerDir: '%kernel.project_dir%/config/serializer'
+            $baseFile: '%kernel.project_dir%/config/openapi/base.yaml'
+
+    App\Command\OpenApiDumpCommand:
+        arguments:
+            $outputFile: '%kernel.project_dir%/public/swagger.yaml'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
