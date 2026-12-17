@@ -141,6 +141,18 @@ docker run -d -p 8000:8000  -v ./data:/var/www/html/data --name lycet_app lycet
 
 Abrir el navegador, y dirígete a http://localhost:8000/
 
+### Documentación OpenAPI (swagger)
+
+`public/swagger.yaml` se genera, no se edita a mano:
+- **Schemas de los modelos**: se obtienen del mapeo JMS en `config/serializer/*.yml`, el mismo que usa la API para leer los comprobantes.
+- **Paths, respuestas y demás schemas**: se editan en `config/openapi/base.yaml`. Ahí también se puede agregar `description` o `example` a una propiedad de un modelo.
+
+```
+php bin/console app:openapi:dump
+```
+
+Los tests (`tests/OpenApi`) fallan si `public/swagger.yaml` está desactualizado, si una ruta de `/api/v1` no está documentada o si hay un `$ref` roto.
+
 ### Docs
 
 - [Conectando lycet desde nodejs](https://github.com/giansalex/lycet-demo-js)
