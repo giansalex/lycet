@@ -11,8 +11,8 @@ use Greenter\Cpe\CpeException;
 use Greenter\Cpe\Service;
 use Greenter\Cpe\Sunat;
 use Greenter\Cpe\XmlGenerator;
-use Greenter\Ws\Api\InMemoryStore;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 class SunatFactoryTest extends TestCase
 {
@@ -94,7 +94,7 @@ class SunatFactoryTest extends TestCase
             ]),
             new FileDataReader($resources),
             new XmlGenerator(),
-            new InMemoryStore()
+            new ArrayAdapter()
         );
     }
 

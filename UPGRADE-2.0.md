@@ -79,6 +79,8 @@ El formato de `sunatResponse` y de `/status` no cambia. Diferencias menores:
 - El certificado debe incluir la clave privada que le corresponde, sin contraseña.
 - `API_URL` y `AUTH_URL` de una empresa (`empresas.json`) ahora se usan al enviar sus guías; antes se usaban siempre las
   del entorno.
+- El token del API de guías se guarda en la caché de Symfony (`var/cache`) y se reutiliza hasta que vence. Con varios
+  servidores se puede compartir en Redis: `framework.cache.app` en `config/packages/cache.yaml`.
 - `GUIA_URL` se elimina: las guías se envían a `API_URL`.
 - Las plantillas propias (`TEMPLATESPDF_PATH`) deben usar los nombres nuevos (`doc.mtoIGV` => `doc.igv`).
 - El PDF se genera con [Dompdf](https://github.com/dompdf/dompdf) en lugar de `wkhtmltopdf`: se elimina

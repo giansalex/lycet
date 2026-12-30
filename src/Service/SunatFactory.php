@@ -10,7 +10,7 @@ use Greenter\Cpe\GreCredentials;
 use Greenter\Cpe\Service;
 use Greenter\Cpe\Sunat;
 use Greenter\Cpe\XmlGenerator;
-use Greenter\Services\Api\TokenStoreInterface;
+use Psr\Cache\CacheItemPoolInterface;
 
 /**
  * Crea el cliente de SUNAT de un emisor: las credenciales y urls de empresas.json, o las del entorno.
@@ -21,20 +21,20 @@ class SunatFactory
     private ConfigProviderInterface $fileProvider;
     private FileDataReader $fileReader;
     private XmlGenerator $generator;
-    private TokenStoreInterface $tokens;
+    private CacheItemPoolInterface $cache;
 
     public function __construct(
         ConfigProviderInterface $config,
         ConfigProviderInterface $fileProvider,
         FileDataReader $fileReader,
         XmlGenerator $generator,
-        TokenStoreInterface $tokens
+        CacheItemPoolInterface $cache
     ) {
         $this->config = $config;
         $this->fileProvider = $fileProvider;
         $this->fileReader = $fileReader;
         $this->generator = $generator;
-        $this->tokens = $tokens;
+        $this->cache = $cache;
     }
 
     /**
@@ -74,14 +74,15 @@ class SunatFactory
     private function buildGre(Certificate $certificate, array $credentials): Sunat
     {
         $user = (string)$credentials['SOL_USER'];
+        $authUrl = $this->getUrl('AUTH_URL', $credentials);
 
         // Sin credenciales del API solo se puede generar el XML y el PDF.
         $gre = empty($credentials['CLIENT_ID']) || empty($credentials['CLIENT_SECRET']) ? null : new GreCredentials(
             $credentials['CLIENT_ID'],
             $credentials['CLIENT_SECRET'],
-            $this->tokens,
+            new CacheTokenStore($this->cache, $authUrl.'|'.$user),
             $this->getUrl('API_URL', $credentials),
-            $this->getUrl('AUTH_URL', $credentials)
+            $authUrl
         );
 
         return Sunat::beta(
