@@ -72,7 +72,6 @@
         ]
     },
     "conflict": {
-        "guzzlehttp/psr7": ">=3.0",
         "symfony/symfony": "*"
     },
     "extra": {

@@ -65,6 +65,13 @@ El formato de `sunatResponse` y de `/status` no cambia. Diferencias menores:
 - Sin conexión con el API de guías: el código del error es `HTTP` (antes `API`).
 - Si SUNAT solo informa el código de un error, `message` lo indica (antes estaba vacío).
 
+## Docker
+
+- La imagen usa [FrankenPHP](https://frankenphp.dev) con PHP 8.3, en lugar de `php-pm`. El puerto (`8000`) y la carpeta
+  de datos (`/var/www/html/data`) no cambian.
+- Los argumentos de `ppm start` en `docker run` ya no son válidos. Para cambiar el puerto usar la variable `SERVER_NAME`
+  (ejm: `SERVER_NAME=:8080`).
+
 ## Servidor
 
 - PHP 8.1 o superior.
@@ -78,4 +85,6 @@ El formato de `sunatResponse` y de `/status` no cambia. Diferencias menores:
   `WKHTMLTOPDF_PATH`, y se requiere la extensión `gd` para el logo.
 - Dompdf interpreta el CSS de otra forma y no divide una celda de tabla entre páginas: revisa el PDF de tus plantillas
   propias ([cómo adaptarlas](https://github.com/thegreenter/greenter/blob/master/UPGRADE-6.0.md#greenterhtmltopdf)).
+- Dompdf usa la memoria de PHP: unos 80 MB para 300 líneas y 300 MB para 1000. La imagen Docker define
+  `memory_limit = 512M`; en otros servidores, ajústalo si emites comprobantes con muchas líneas.
 - Dompdf no descarga imágenes ni estilos de otra url: inclúyelos en la plantilla (ejm: `data:image/png;base64,...`).

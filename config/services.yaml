@@ -74,7 +74,7 @@ services:
     Greenter\Cpe\XmlGenerator:
         arguments: ['%kernel.cache_dir%']
 
-    # Token del API de guías, se reutiliza mientras el proceso siga activo (ejm: php-pm)
+    # Token del API de guías, dura una petición: usar otro almacén para reutilizarlo
     Greenter\Ws\Api\InMemoryStore: ~
 
     Greenter\Services\Api\TokenStoreInterface: '@Greenter\Ws\Api\InMemoryStore'
