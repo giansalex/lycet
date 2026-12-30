@@ -74,4 +74,8 @@ El formato de `sunatResponse` y de `/status` no cambia. Diferencias menores:
   del entorno.
 - `GUIA_URL` se elimina: las guías se envían a `API_URL`.
 - Las plantillas propias (`TEMPLATESPDF_PATH`) deben usar los nombres nuevos (`doc.mtoIGV` => `doc.igv`).
-- El PDF se sigue generando con `wkhtmltopdf`.
+- El PDF se genera con [Dompdf](https://github.com/dompdf/dompdf) en lugar de `wkhtmltopdf`: se elimina
+  `WKHTMLTOPDF_PATH`, y se requiere la extensión `gd` para el logo.
+- Dompdf interpreta el CSS de otra forma y no divide una celda de tabla entre páginas: revisa el PDF de tus plantillas
+  propias ([cómo adaptarlas](https://github.com/thegreenter/greenter/blob/master/UPGRADE-6.0.md#greenterhtmltopdf)).
+- Dompdf no descarga imágenes ni estilos de otra url: inclúyelos en la plantilla (ejm: `data:image/png;base64,...`).

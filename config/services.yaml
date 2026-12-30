@@ -56,8 +56,7 @@ services:
         public: true
         arguments:
             - '@App\Service\HtmlReportDecorator'
-            - '%env(WKHTMLTOPDF_PATH)%'
-            - ['no-outline', 'print-media-type']
+            - '%kernel.cache_dir%'
 
     App\Service\DocumentRequest:
         autowire: true

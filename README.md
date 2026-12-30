@@ -17,8 +17,7 @@ LIVE (Pruebas)
 
 ## Requerimientos
 - Php 8.1 o superior
-- Php Extensions habilitadas (soap, xml, openssl, zlib)
-- WkhtmltoPdf executable (PDF report)
+- Php Extensions habilitadas (soap, xml, mbstring, gd, openssl, zlib)
 - Pem Certificate - [convert pfx to pem](https://github.com/thegreenter/xmldsig/blob/master/CONVERT.md)
 
 ## Pasos
@@ -34,7 +33,6 @@ composer install -o
 En el archivo `.env` ubicado en la raíz del proyecto, podrá cambiar estas configuraciones.
 ```
 ###> greenter/greenter ###
-WKHTMLTOPDF_PATH=full/path/wkhtmltopdf.exe
 CLIENT_TOKEN=123456
 SOL_USER=20000000001MODDATOS
 SOL_PASS=moddatos

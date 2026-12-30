@@ -6,14 +6,15 @@
     "require": {
         "php": ">=8.1",
         "ext-ctype": "*",
+        "ext-gd": "*",
         "ext-iconv": "*",
         "ext-json": "*",
+        "dompdf/dompdf": "^3.1",
         "greenter/core": "^6.0",
         "greenter/cpe": "^6.0",
         "greenter/report": "^6.0",
         "greenter/ws": "^6.0",
         "jms/serializer-bundle": "^5.0",
-        "mikehaertl/phpwkhtmltopdf": "^2.4",
         "nelmio/cors-bundle": "^2.1",
         "symfony/console": "5.4.*",
         "symfony/dotenv": "5.4.*",
@@ -28,7 +29,7 @@
         "symfony/phpunit-bridge": "5.4.*"
     },
     "prefer-stable": true,
-    "minimum-stability": "beta",
+    "minimum-stability": "dev",
     "config": {
         "preferred-install": {
             "*": "dist"

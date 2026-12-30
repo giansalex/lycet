@@ -12,10 +12,14 @@ RUN apk add --no-cache \
     git \
     unzip \
     curl \
-    libxml2-dev
+    libxml2-dev \
+    libpng-dev \
+    libjpeg-turbo-dev
 
 # Install php extensions
 RUN docker-php-ext-install soap && \
+    docker-php-ext-configure gd --with-jpeg && \
+    docker-php-ext-install gd && \
     docker-php-ext-configure opcache --enable-opcache && \
     docker-php-ext-install opcache && \
     docker-php-ext-install pcntl
@@ -32,8 +36,6 @@ RUN curl --silent --show-error -sS https://getcomposer.org/installer | php -- --
 #   twig have Test as src code
 #   find -name "[Tt]est*" -type d -exec rm -rf {} +
 
-FROM surnet/alpine-wkhtmltopdf:3.17.0-0.12.6-small as pdf-bin
-
 FROM php:8.1-alpine3.17
 
 EXPOSE 8000
@@ -41,7 +43,6 @@ WORKDIR /var/www/html
 
 ENV APP_ENV prod
 ENV APP_SECRET c4136a0540553455b122461ab6923e9d
-ENV WKHTMLTOPDF_PATH wkhtmltopdf
 ENV CLIENT_TOKEN 123456
 ENV SOL_USER 20161515648MODDATOS
 ENV SOL_PASS MODDATOS
@@ -56,22 +57,14 @@ ENV TRUSTED_PROXIES="127.0.0.1,REMOTE_ADDR"
 
 ARG PHP_EXT_DIR=/usr/local/lib/php/extensions/no-debug-non-zts-20210902
 
-# Install wkhtmltopdf deps
-RUN apk update && apk add --no-cache \
-        libstdc++ \
-        libx11 \
-        libxrender \
-        libxext \
-        libssl1.1 \
-        ca-certificates \
-        fontconfig \
-        freetype \
-        ttf-droid
+# Runtime libraries of the gd extension (logo in PDF)
+RUN apk add --no-cache \
+    libpng \
+    libjpeg-turbo
 
 COPY --from=build-env $PHP_EXT_DIR $PHP_EXT_DIR
 COPY --from=build-env $PHP_INI_DIR/conf.d/ $PHP_INI_DIR/conf.d/
 COPY --from=build-env /app .
-COPY --from=pdf-bin /bin/wkhtmltopdf /usr/bin/
 COPY docker/config/* $PHP_INI_DIR/conf.d/
 COPY docker/docker-entrypoint.sh .
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" && \

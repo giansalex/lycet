@@ -4,52 +4,45 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use Exception;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 use Greenter\Core\Report\ReportInterface;
 use Greenter\Model\DocumentInterface;
-use mikehaertl\wkhtmlto\Pdf;
 
+/**
+ * Convierte a PDF la representación impresa en HTML.
+ */
 class PdfReportDecorator implements ReportInterface
 {
     /**
-     * @var ReportInterface
+     * Las plantillas miden en px: con el valor por defecto (96) se imprimen más grandes y ocupan más páginas.
      */
-    private $htmlReport;
+    private const DPI = 120;
+
+    private ReportInterface $htmlReport;
+    private string $cacheDir;
 
     /**
-     * @var string
+     * @param string $cacheDir Directorio con permisos de escritura, para las métricas de las fuentes
      */
-    private $wkhtmlBin;
-    /**
-     * @var array
-     */
-    private $options;
-
-    /**
-     * PdfReportDecorator constructor.
-     *
-     * @param ReportInterface $htmlReport
-     * @param string $wkhtmlBin
-     * @param array $options
-     */
-    public function __construct(ReportInterface $htmlReport, string $wkhtmlBin, array $options)
+    public function __construct(ReportInterface $htmlReport, string $cacheDir)
     {
         $this->htmlReport = $htmlReport;
-        $this->wkhtmlBin = $wkhtmlBin;
-        $this->options = $options;
+        $this->cacheDir = $cacheDir;
     }
 
     public function render(DocumentInterface $document, array $parameters = []): ?string
     {
-        $pdf = new Pdf($this->options);
-        $pdf->binary = $this->wkhtmlBin;
-        $pdf->addPage($this->htmlReport->render($document, $parameters));
+        $options = new Options();
+        $options->setDefaultPaperSize('a4');
+        $options->setDefaultMediaType('print');
+        $options->setDpi(self::DPI);
+        $options->setFontCache($this->cacheDir);
 
-        $content = $pdf->toString();
-        if ($content === false) {
-            throw new Exception($pdf->getError());
-        }
+        $dompdf = new Dompdf($options);
+        $dompdf->loadHtml((string)$this->htmlReport->render($document, $parameters));
+        $dompdf->render();
 
-        return $content;
+        return $dompdf->output();
     }
 }
