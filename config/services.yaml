@@ -46,20 +46,11 @@ services:
     Greenter\Report\Render\QrRender:
         autowire: true
 
-    Greenter\Report\XmlUtils:
-        public: true
-
     Greenter\Report\HtmlReport:
         arguments:
             - '%env(default::TEMPLATESPDF_PATH)%'
             - cache: '%kernel.cache_dir%'
               strict_variables: true
-
-    Greenter\Report\PdfReport:
-        arguments: ['@App\Service\HtmlReportDecorator']
-        calls:
-            - [setBinPath, ['%env(WKHTMLTOPDF_PATH)%']]
-            - [setOptions, [['no-outline', 'print-media-type']]]
 
     App\Service\PdfReportDecorator:
         public: true
@@ -68,14 +59,10 @@ services:
             - '%env(WKHTMLTOPDF_PATH)%'
             - ['no-outline', 'print-media-type']
 
-    App\Service\AppDocumentValidator:
-        autowire: true
-
     App\Service\DocumentRequest:
         autowire: true
 
-    Greenter\Validator\DocumentValidatorInterface: '@App\Service\AppDocumentValidator'
-    Greenter\Report\ReportInterface:
+    Greenter\Core\Report\ReportInterface:
         alias: App\Service\PdfReportDecorator
         public: true
 
@@ -85,18 +72,13 @@ services:
         alias: App\Adapter\SerializerAdapter
         public: true
 
-    Greenter\See:
-        public: true
-        calls:
-            - [setCachePath, ['%kernel.cache_dir%']]
+    Greenter\Cpe\XmlGenerator:
+        arguments: ['%kernel.cache_dir%']
 
-    Greenter\Api:
-        public: true
-        arguments:
-            - auth: '%env(AUTH_URL)%'
-              cpe: '%env(API_URL)%'
-        calls:
-            - [setBuilderOptions, [cache: '%kernel.cache_dir%']]
+    # Token del API de guías, se reutiliza mientras el proceso siga activo (ejm: php-pm)
+    Greenter\Ws\Api\InMemoryStore: ~
+
+    Greenter\Services\Api\TokenStoreInterface: '@Greenter\Ws\Api\InMemoryStore'
 
     App\Controller\v1\ConfigurationController:
         arguments:
@@ -116,21 +98,14 @@ services:
 
     App\Service\EnvConfigProvider:
 
-    App\Service\SeeFactory:
+    App\Service\SunatFactory:
         public: true
         arguments:
-            - '@App\Service\EnvConfigProvider'
-            - '@App\Service\ConfigProviderInterface'
-            - '@App\Service\FileDataReader'
-            - '@Greenter\See'
+            $config: '@App\Service\EnvConfigProvider'
+            $fileProvider: '@App\Service\ConfigProviderInterface'
 
-    App\Service\SeeApiFactory:
+    App\Service\ResultConverter:
         public: true
-        arguments:
-            - '@App\Service\EnvConfigProvider'
-            - '@App\Service\ConfigProviderInterface'
-            - '@App\Service\FileDataReader'
-            - '@Greenter\Api'
 
     App\Service\ConsultCdrServiceFactory:
         public: true

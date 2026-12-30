@@ -1,7 +1,5 @@
 Greenter\Model\Despatch\Despatch:
     properties:
-        version:
-            type: string
         tipoDoc:
             type: string
         serie:
@@ -12,23 +10,17 @@ Greenter\Model\Despatch\Despatch:
             type: string
         fechaEmision:
             type: DateTime
-        company:
+        emisor:
             type: Greenter\Model\Company\Company
         destinatario:
             type: Greenter\Model\Client\Client
-        tercero:
+        proveedor:
             type: Greenter\Model\Client\Client
         comprador:
             type: Greenter\Model\Client\Client
         envio:
             type: Greenter\Model\Despatch\Shipment
-        docBaja:
-            type: Greenter\Model\Sale\Document
-        relDoc:
-            type: Greenter\Model\Sale\Document
-        addDocs:
+        docsRelacionados:
             type: array<Greenter\Model\Despatch\AdditionalDoc>
-        details:
+        items:
             type: array<Greenter\Model\Despatch\DespatchDetail>
-        name:
-            type: string

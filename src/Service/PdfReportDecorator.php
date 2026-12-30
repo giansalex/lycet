@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Service;
 
 use Exception;
+use Greenter\Core\Report\ReportInterface;
 use Greenter\Model\DocumentInterface;
-use Greenter\Report\PdfReport;
-use Greenter\Report\ReportInterface;
+use mikehaertl\wkhtmlto\Pdf;
 
 class PdfReportDecorator implements ReportInterface
 {
@@ -41,23 +41,15 @@ class PdfReportDecorator implements ReportInterface
 
     public function render(DocumentInterface $document, array $parameters = []): ?string
     {
-        $reporter = $this->createPdfReport();
+        $pdf = new Pdf($this->options);
+        $pdf->binary = $this->wkhtmlBin;
+        $pdf->addPage($this->htmlReport->render($document, $parameters));
 
-        $pdf = $reporter->render($document, $parameters);
-
-        if ($pdf == null) {
-            throw new Exception($reporter->getExporter()->getError());
+        $content = $pdf->toString();
+        if ($content === false) {
+            throw new Exception($pdf->getError());
         }
 
-        return $pdf;
-    }
-
-    private function createPdfReport(): PdfReport
-    {
-        $pdfReport = new PdfReport($this->htmlReport);
-        $pdfReport->setBinPath($this->wkhtmlBin);
-        $pdfReport->setOptions($this->options);
-
-        return $pdfReport;
+        return $content;
     }
 }

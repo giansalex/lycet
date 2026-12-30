@@ -48,7 +48,6 @@ ENV SOL_PASS MODDATOS
 ENV CORS_ALLOW_ORIGIN .
 ENV FE_URL https://e-beta.sunat.gob.pe/ol-ti-itcpfegem-beta/billService
 ENV RE_URL https://e-beta.sunat.gob.pe/ol-ti-itemision-otroscpe-gem-beta/billService
-ENV GUIA_URL https://e-beta.sunat.gob.pe/ol-ti-itemision-guia-gem-beta/billService
 ENV AUTH_URL https://gre-test.nubefact.com/v1
 ENV API_URL https://gre-test.nubefact.com/v1
 ENV CLIENT_ID test-85e5b0ae-255c-4891-a595-0b98c65c9854

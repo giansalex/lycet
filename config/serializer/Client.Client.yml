@@ -4,13 +4,13 @@ Greenter\Model\Client\Client:
             type: string
         numDoc:
             type: string
-        rznSocial:
+        razonSocial:
             type: string
-        address:
+        nombreComercial:
+            type: string
+        domicilio:
             type: Greenter\Model\Company\Address
         email:
             type: string
-        telephone:
-            type: string
-        nombreComercial:
+        telefono:
             type: string

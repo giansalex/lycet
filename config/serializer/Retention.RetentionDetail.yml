@@ -2,21 +2,21 @@ Greenter\Model\Retention\RetentionDetail:
     properties:
         tipoDoc:
             type: string
-        numDoc:
+        numero:
             type: string
         fechaEmision:
             type: DateTime
-        impTotal:
+        total:
             type: float
         moneda:
             type: string
-        pagos:
-            type: array<Greenter\Model\Retention\Payment>
+        pago:
+            type: Greenter\Model\Retention\Payment
         fechaRetencion:
             type: DateTime
-        impRetenido:
+        retenido:
             type: float
-        impPagar:
+        netoPagar:
             type: float
         tipoCambio:
-            type: Greenter\Model\Retention\Exchange
+            type: Greenter\Model\Retention\ExchangeRate

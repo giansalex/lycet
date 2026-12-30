@@ -2,45 +2,39 @@ Greenter\Model\Summary\SummaryDetail:
     properties:
         tipoDoc:
             type: string
-        serieNro:
+        numero:
             type: string
-        clienteTipo:
-            type: string
-        clienteNro:
-            type: string
-        docReferencia:
+        cliente:
+            type: Greenter\Model\Client\Client
+        docAfectado:
             type: Greenter\Model\Sale\Document
         percepcion:
             type: Greenter\Model\Summary\SummaryPerception
-        estado:
+        gratuitas:
+            type: Greenter\Model\Summary\SummaryGratuitas
+        operacion:
             type: string
         total:
             type: float
         porcentajeIgv:
             type: float
-        mtoOperGravadas:
+        totalGravadas:
             type: float
-        mtoOperInafectas:
+        totalInafectas:
             type: float
-        mtoOperExoneradas:
+        totalExoneradas:
             type: float
-        mtoOperExportacion:
+        totalExportacion:
             type: float
-        mtoOperGratuitas:
+        otrosCargos:
             type: float
-        mtoOtrosCargos:
+        igv:
             type: float
-        mtoIGV:
+        ivap:
             type: float
-        mtoIvap:
+        isc:
             type: float
-        mtoISC:
+        otrosTributos:
             type: float
-        mtoOtrosTributos:
+        icbper:
             type: float
-        mtoIcbper:
-            type: float
-        clienteNombre:
-            type: string
-        gratuitas:
-            type: Greenter\Model\Summary\SummaryGratuitas

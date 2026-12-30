@@ -1,0 +1,82 @@
+{
+  "tipoDoc": "07",
+  "serie": "FF01",
+  "correlativo": "123",
+  "fechaEmision": "2026-12-30T17:34:56+00:00",
+  "emisor": {
+    "ruc": "20123456789",
+    "razonSocial": "GREENTER S.A.C.",
+    "nombreComercial": "GREENTER",
+    "domicilio": {
+      "ubigeo": "150101",
+      "pais": "PE",
+      "departamento": "LIMA",
+      "provincia": "LIMA",
+      "distrito": "LIMA",
+      "urbanizacion": "CASUARINAS",
+      "direccion": "AV NEW DEÁL 123",
+      "codLocal": "0000"
+    },
+    "email": "admin@greenter.com",
+    "telefono": "01-234455"
+  },
+  "cliente": {
+    "tipoDoc": "6",
+    "numDoc": "20000000001",
+    "razonSocial": "EMPRESA 1 S.A.C.",
+    "domicilio": {
+      "pais": "PE",
+      "direccion": "JR. NIQUEL MZA. F LOTE. 3 URB.  INDUSTRIAL INFAÑTAS - LIMA - LIMA -PERU",
+      "codLocal": "0000"
+    },
+    "email": "client@corp.com",
+    "telefono": "01-445566"
+  },
+  "moneda": "PEN",
+  "totalGravadas": 200.0,
+  "totalInafectas": 0.0,
+  "totalExoneradas": 0.0,
+  "igv": 36.0,
+  "totalImpuestos": 36.0,
+  "total": 236.0,
+  "items": [
+    {
+      "unidad": "NIU",
+      "cantidad": 2.0,
+      "codigo": "C023",
+      "descripcion": "PROD 1",
+      "valorUnitario": 50.2211133332222,
+      "baseIgv": 100.0,
+      "porcentajeIgv": 18.0,
+      "igv": 18.0,
+      "afectacionIgv": "10",
+      "factorIcbper": 0.5,
+      "totalImpuestos": 18.0,
+      "precioUnitario": 56.0,
+      "valorVenta": 100.0
+    }
+  ],
+  "leyendas": [
+    {
+      "codigo": "1000",
+      "valor": "SON DOSCIENTOS TREINTA Y SEIS CON 00/100 SOLES"
+    }
+  ],
+  "guias": [
+    {
+      "tipo": "09",
+      "numero": "T001-213"
+    }
+  ],
+  "formaPago": {
+    "tipo": "Contado"
+  },
+  "codMotivo": "07",
+  "motivo": "DEVOLUCION POR ITEM",
+  "valorVenta": 200.0,
+  "precioVenta": 236.0,
+  "docAfectado": {
+    "tipo": "01",
+    "numero": "F001-111"
+  }
+}

@@ -8,9 +8,9 @@
 
 namespace App\Service;
 
+use Greenter\Core\Report\ReportInterface;
 use Greenter\Model\DocumentInterface;
 use Greenter\Report\HtmlReport;
-use Greenter\Report\ReportInterface;
 use Greenter\Report\Resolver\TemplateResolverInterface;
 
 class HtmlReportDecorator implements ReportInterface

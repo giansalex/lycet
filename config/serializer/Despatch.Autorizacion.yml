@@ -2,5 +2,5 @@ Greenter\Model\Despatch\Autorizacion:
     properties:
         numero:
             type: string
-        codEmisor:
+        entidad:
             type: string

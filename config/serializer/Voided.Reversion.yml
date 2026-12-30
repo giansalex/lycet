@@ -1,16 +1,12 @@
 Greenter\Model\Voided\Reversion:
     properties:
-        xmlId:
-            type: string
         correlativo:
             type: string
-        fecGeneracion:
+        fechaDocumentos:
             type: DateTime
-        fecComunicacion:
+        fechaEmision:
             type: DateTime
-        company:
+        emisor:
             type: Greenter\Model\Company\Company
-        details:
+        items:
             type: array<Greenter\Model\Voided\VoidedDetail>
-        name:
-            type: string

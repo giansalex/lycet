@@ -1,10 +1,10 @@
 Greenter\Model\Retention\Payment:
     properties:
+        numero:
+            type: int
         moneda:
             type: string
-        importe:
+        monto:
             type: float
         fecha:
             type: DateTime
-        numero:
-            type: int

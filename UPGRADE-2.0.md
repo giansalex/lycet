@@ -1,0 +1,77 @@
+# Actualizar a Lycet 2.0
+
+Lycet 2.0 usa [greenter 6](https://github.com/thegreenter/greenter/blob/master/UPGRADE-6.0.md) (beta) y reemplaza
+`greenter/lite` por `greenter/cpe`. Prueba tus comprobantes en SUNAT beta antes de pasar a producción.
+
+## JSON de los comprobantes
+
+Los campos toman los nombres de los modelos de greenter 6. **Los nombres anteriores se ignoran, sin error** (salvo
+`company`: sin `emisor` se responde HTTP 400). La lista completa está en las
+[tablas de nombres](https://github.com/thegreenter/greenter/blob/master/UPGRADE-6.0.md#tablas-de-nombres-de-los-modelos)
+y en [swagger.yaml](public/swagger.yaml).
+
+_Antes_
+```json
+{
+  "company": { "ruc": "20000000001", "address": { "ubigueo": "150101" } },
+  "client": { "tipoDoc": "6", "numDoc": "20000000002", "rznSocial": "CLIENTE" },
+  "tipoMoneda": "PEN",
+  "mtoOperGravadas": 100,
+  "mtoIGV": 18,
+  "mtoImpVenta": 118,
+  "details": [{ "codProducto": "P001", "mtoValorUnitario": 100, "tipAfeIgv": "10" }],
+  "legends": [{ "code": "1000", "value": "SON CIENTO DIECIOCHO CON 00/100 SOLES" }]
+}
+```
+
+_Ahora_
+```json
+{
+  "emisor": { "ruc": "20000000001", "domicilio": { "ubigeo": "150101" } },
+  "cliente": { "tipoDoc": "6", "numDoc": "20000000002", "razonSocial": "CLIENTE" },
+  "moneda": "PEN",
+  "totalGravadas": 100,
+  "igv": 18,
+  "total": 118,
+  "items": [{ "codigo": "P001", "valorUnitario": 100, "afectacionIgv": "10" }],
+  "leyendas": [{ "codigo": "1000", "valor": "SON CIENTO DIECIOCHO CON 00/100 SOLES" }]
+}
+```
+
+Además de los nombres, cambia la estructura de estos campos:
+
+| Comprobante | Antes | Ahora |
+|---|---|---|
+| Nota | `tipDocAfectado`, `numDocfectado` | `docAfectado: { tipo, numero }` |
+| Resumen (detalle) | `clienteTipo`, `clienteNro`, `clienteNombre` | `cliente: { tipoDoc, numDoc, razonSocial }` |
+| Resumen (detalle) | `mtoOperGratuitas` | `gratuitas: { gravadas, exoneradas, inafectas, exportacion, igv }` |
+| Guía (vehículo) | `codEmisor`, `nroAutorizacion` | `autorizacion: { entidad, numero }` |
+| Guía (envío) | `contenedores: ["precinto"]` | `contenedores: [{ numero, precinto }]` |
+| Retención (detalle) | `pagos: [{ ... }]` | `pago: { ... }` |
+| Percepción (detalle) | `cobros: [{ ... }]` | `cobro: { ... }` |
+
+- Se eliminan `ublVersion`, `version` (guía) y otros
+  [campos de formatos anteriores](https://github.com/thegreenter/greenter/blob/master/UPGRADE-6.0.md#campos-eliminados).
+- Las fechas obligatorias ya no toman la fecha actual: si faltan, no se genera el XML.
+
+Los parámetros de `/sale/qr` y `parameters` del PDF no cambian.
+
+## Respuestas
+
+El formato de `sunatResponse` y de `/status` no cambia. Diferencias menores:
+
+- `/despatch/send` también devuelve `hash`.
+- Credenciales inválidas del API de guías: se informan en `sunatResponse.error` con el código `0102`.
+- Sin conexión con el API de guías: el código del error es `HTTP` (antes `API`).
+- Si SUNAT solo informa el código de un error, `message` lo indica (antes estaba vacío).
+
+## Servidor
+
+- PHP 8.1 o superior.
+- `FE_URL`, `RE_URL`, `API_URL` y `AUTH_URL` deben ser `https`, salvo en `localhost`.
+- El certificado debe incluir la clave privada que le corresponde, sin contraseña.
+- `API_URL` y `AUTH_URL` de una empresa (`empresas.json`) ahora se usan al enviar sus guías; antes se usaban siempre las
+  del entorno.
+- `GUIA_URL` se elimina: las guías se envían a `API_URL`.
+- Las plantillas propias (`TEMPLATESPDF_PATH`) deben usar los nombres nuevos (`doc.mtoIGV` => `doc.igv`).
+- El PDF se sigue generando con `wkhtmltopdf`.

@@ -4,15 +4,9 @@ Greenter\Model\Despatch\Transportist:
             type: string
         numDoc:
             type: string
-        rznSocial:
-            type: string
-        nroMtc:
-            type: string
-        placa:
-            type: string
-        choferTipoDoc:
-            type: string
-        choferDoc:
+        razonSocial:
             type: string
         autorizacion:
             type: Greenter\Model\Despatch\Autorizacion
+        registroMtc:
+            type: string

@@ -13,8 +13,10 @@ LIVE (Pruebas)
 |URL            | https://greenter-lycet.herokuapp.com/|    
 |API TOKEN      | `greenter`                           |
 
+> **Lycet 2.0** usa greenter 6 (beta) y cambia los nombres de los campos del JSON. Si actualizas desde una versión anterior, revisa [UPGRADE-2.0.md](UPGRADE-2.0.md).
+
 ## Requerimientos
-- Php 7.4 o superior
+- Php 8.1 o superior
 - Php Extensions habilitadas (soap, xml, openssl, zlib)
 - WkhtmltoPdf executable (PDF report)
 - Pem Certificate - [convert pfx to pem](https://github.com/thegreenter/xmldsig/blob/master/CONVERT.md)
@@ -38,7 +40,6 @@ SOL_USER=20000000001MODDATOS
 SOL_PASS=moddatos
 FE_URL=https://e-beta.sunat.gob.pe/ol-ti-itcpfegem-beta/billService
 RE_URL=https://e-beta.sunat.gob.pe/ol-ti-itemision-otroscpe-gem-beta/billService
-GUIA_URL=https://e-beta.sunat.gob.pe/ol-ti-itemision-guia-gem-beta/billService
 ###< greenter/greenter ###
 ```
 
@@ -89,9 +90,9 @@ curl -X DELETE "http://localhost:8000/api/v1/configuration/company/20000000001/l
 curl -X DELETE "http://localhost:8000/api/v1/configuration/company/20000000001?token=123456"
 ```
 
-Los campos opcionales (`FE_URL`, `RE_URL`, `GUIA_URL`, `AUTH_URL`, `API_URL`, `CLIENT_ID`, `CLIENT_SECRET`) permiten configurar URLs por empresa. Si no se proporcionan, se usan las del `.env`.
+Los campos opcionales (`FE_URL`, `RE_URL`, `AUTH_URL`, `API_URL`, `CLIENT_ID`, `CLIENT_SECRET`) permiten configurar URLs por empresa. Si no se proporcionan, se usan las del `.env`.
 
-Ejemplo de contenido del archivo `empresas.json`, tambien puede cambiar la URL de los servicios para apuntar a un OSE.
+Ejemplo de contenido del archivo `empresas.json`, tambien puede cambiar la URL de los servicios para apuntar a un OSE (debe ser `https`, salvo en `localhost`).
 
 ```json
 {
@@ -108,7 +109,6 @@ Ejemplo de contenido del archivo `empresas.json`, tambien puede cambiar la URL d
     "logo": "20000000002-logo.png",
     "FE_URL": "https://my-ose.com/billService",
     "RE_URL": "https://my-ose.com/billService",
-    "GUIA_URL": "https://my-ose.com/billService",
     "AUTH_URL": "https://api-test-seguridad.sunat.gob.pe/v1",
     "API_URL": "https://api-test.sunat.gob.pe/v1",
     "CLIENT_ID": "85e5b0ae-255c-4891-a595-0b98c65c9854",

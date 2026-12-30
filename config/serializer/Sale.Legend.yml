@@ -1,6 +1,6 @@
 Greenter\Model\Sale\Legend:
     properties:
-        code:
+        codigo:
             type: string
-        value:
+        valor:
             type: string

@@ -2,11 +2,9 @@ Greenter\Model\Despatch\Vehicle:
     properties:
         placa:
             type: string
-        nroCirculacion:
+        tarjetaCirculacion:
             type: string
-        codEmisor:
-            type: string
-        nroAutorizacion:
-            type: string
+        autorizacion:
+            type: Greenter\Model\Despatch\Autorizacion
         secundarios:
             type: array<Greenter\Model\Despatch\Vehicle>

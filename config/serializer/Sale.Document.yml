@@ -1,6 +1,6 @@
 Greenter\Model\Sale\Document:
     properties:
-        tipoDoc:
+        tipo:
             type: string
-        nroDoc:
+        numero:
             type: string

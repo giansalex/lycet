@@ -4,15 +4,16 @@
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": ">=7.4",
+        "php": ">=8.1",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-json": "*",
-        "greenter/core": "^5.4",
-        "greenter/htmltopdf": "^5.4",
-        "greenter/lite": "^5.4",
-        "greenter/report": "^5.4",
+        "greenter/core": "^6.0",
+        "greenter/cpe": "^6.0",
+        "greenter/report": "^6.0",
+        "greenter/ws": "^6.0",
         "jms/serializer-bundle": "^5.0",
+        "mikehaertl/phpwkhtmltopdf": "^2.4",
         "nelmio/cors-bundle": "^2.1",
         "symfony/console": "5.4.*",
         "symfony/dotenv": "5.4.*",
@@ -27,7 +28,7 @@
         "symfony/phpunit-bridge": "5.4.*"
     },
     "prefer-stable": true,
-    "minimum-stability": "dev",
+    "minimum-stability": "beta",
     "config": {
         "preferred-install": {
             "*": "dist"
@@ -38,7 +39,7 @@
         },
         "sort-packages": true,
         "platform": {
-            "php": "7.4.33"
+            "php": "8.1.0"
         }
     },
     "autoload": {
@@ -70,6 +71,7 @@
         ]
     },
     "conflict": {
+        "guzzlehttp/psr7": ">=3.0",
         "symfony/symfony": "*"
     },
     "extra": {

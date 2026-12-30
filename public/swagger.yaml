@@ -1,7 +1,7 @@
 openapi: 3.0.0
 info:
   description: 'API REST basado en Greenter - Facturación Electrónica.'
-  version: '1.3'
+  version: '2.0'
   title: 'Lycet API'
   contact:
     name: 'Giancarlos Salas'
@@ -1016,9 +1016,9 @@ components:
     AdditionalDoc:
       type: object
       properties:
-        emisor:
+        numero:
           type: string
-        nro:
+        rucEmisor:
           type: string
         tipo:
           type: string
@@ -1029,31 +1029,34 @@ components:
       properties:
         codLocal:
           type: string
-        codigoPais:
-          type: string
         departamento:
           type: string
         direccion:
           type: string
         distrito:
           type: string
+        pais:
+          type: string
         provincia:
           type: string
-        ubigueo:
+        ubigeo:
           type: string
         urbanizacion:
           type: string
     Autorizacion:
       type: object
       properties:
-        codEmisor:
+        entidad:
           type: string
         numero:
           type: string
     Charge:
       type: object
       properties:
-        codTipo:
+        base:
+          type: number
+          format: float
+        codigo:
           type: string
         factor:
           type: number
@@ -1061,13 +1064,10 @@ components:
         monto:
           type: number
           format: float
-        montoBase:
-          type: number
-          format: float
     Client:
       type: object
       properties:
-        address:
+        domicilio:
           $ref: '#/components/schemas/Address'
         email:
           type: string
@@ -1075,16 +1075,16 @@ components:
           type: string
         numDoc:
           type: string
-        rznSocial:
+        razonSocial:
           type: string
-        telephone:
+        telefono:
           type: string
         tipoDoc:
           type: string
     Company:
       type: object
       properties:
-        address:
+        domicilio:
           $ref: '#/components/schemas/Address'
         email:
           type: string
@@ -1094,7 +1094,7 @@ components:
           type: string
         ruc:
           type: string
-        telephone:
+        telefono:
           type: string
     Contenedor:
       type: object
@@ -1129,40 +1129,34 @@ components:
     Despatch:
       type: object
       properties:
-        addDocs:
-          type: array
-          items:
-            $ref: '#/components/schemas/AdditionalDoc'
-        company:
-          $ref: '#/components/schemas/Company'
         comprador:
           $ref: '#/components/schemas/Client'
         correlativo:
           type: string
         destinatario:
           $ref: '#/components/schemas/Client'
-        details:
+        docsRelacionados:
           type: array
           items:
-            $ref: '#/components/schemas/DespatchDetail'
-        docBaja:
-          $ref: '#/components/schemas/Document'
+            $ref: '#/components/schemas/AdditionalDoc'
+        emisor:
+          $ref: '#/components/schemas/Company'
         envio:
           $ref: '#/components/schemas/Shipment'
         fechaEmision:
           type: string
           format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/DespatchDetail'
         observacion:
           type: string
-        relDoc:
-          $ref: '#/components/schemas/Document'
+        proveedor:
+          $ref: '#/components/schemas/Client'
         serie:
           type: string
-        tercero:
-          $ref: '#/components/schemas/Client'
         tipoDoc:
-          type: string
-        version:
           type: string
     DespatchDetail:
       type: object
@@ -1174,13 +1168,13 @@ components:
         cantidad:
           type: number
           format: float
-        codProdGS1:
-          type: string
-        codProdSunat:
+        codSunat:
           type: string
         codigo:
           type: string
         descripcion:
+          type: string
+        gtin:
           type: string
         unidad:
           type: string
@@ -1190,44 +1184,232 @@ components:
         cantidad:
           type: number
           format: float
-        code:
+        codigo:
           type: string
         duracion:
           type: integer
-        fecFin:
+        fechaFin:
           type: string
           format: date-time
-        fecInicio:
+        fechaInicio:
           type: string
           format: date-time
         horaInicio:
           type: string
           format: date-time
-        name:
+        nombre:
           type: string
         unidad:
           type: string
-        value:
+        valor:
           type: string
     Detraction:
       type: object
       properties:
-        codBienDetraccion:
+        codBien:
           type: string
-        codMedioPago:
+        cuenta:
           type: string
-        ctaBanco:
+        medioPago:
           type: string
-        mount:
+        monto:
           type: number
           format: float
-        percent:
+        porcentaje:
           type: number
           format: float
-        valueRef:
+    Document:
+      type: object
+      properties:
+        numero:
+          type: string
+        tipo:
+          type: string
+    Driver:
+      type: object
+      properties:
+        apellidos:
+          type: string
+        licencia:
+          type: string
+        nombres:
+          type: string
+        numDoc:
+          type: string
+        tipo:
+          type: string
+        tipoDoc:
+          type: string
+    ExchangeRate:
+      type: object
+      properties:
+        factor:
           type: number
           format: float
-    Direction:
+        fecha:
+          type: string
+          format: date-time
+        monedaDestino:
+          type: string
+        monedaOrigen:
+          type: string
+    Invoice:
+      type: object
+      properties:
+        agenteVentas:
+          $ref: '#/components/schemas/Client'
+        anticipos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Prepayment'
+        baseIsc:
+          type: number
+          format: float
+        baseIvap:
+          type: number
+          format: float
+        baseOtros:
+          type: number
+          format: float
+        cargos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Charge'
+        cliente:
+          $ref: '#/components/schemas/Client'
+        contrato:
+          $ref: '#/components/schemas/Contrato'
+        correlativo:
+          type: string
+        cuotas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cuota'
+        descuentos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Charge'
+        detraccion:
+          $ref: '#/components/schemas/Detraction'
+        direccionDestino:
+          $ref: '#/components/schemas/Address'
+        direccionEntrega:
+          $ref: '#/components/schemas/Address'
+        docsRelacionados:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+        emisor:
+          $ref: '#/components/schemas/Company'
+        fechaEmision:
+          type: string
+          format: date-time
+        fechaVencimiento:
+          type: string
+          format: date-time
+        formaPago:
+          $ref: '#/components/schemas/PaymentTerms'
+        guias:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+        icbper:
+          type: number
+          format: float
+        igv:
+          type: number
+          format: float
+        igvGratuitas:
+          type: number
+          format: float
+        incoterm:
+          type: string
+        isc:
+          type: number
+          format: float
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleDetail'
+        ivap:
+          type: number
+          format: float
+        leyendas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Legend'
+        medioPago:
+          $ref: '#/components/schemas/MedioPago'
+        moneda:
+          type: string
+        observacion:
+          type: string
+        ordenCompra:
+          type: string
+        otrosCargos:
+          type: number
+          format: float
+        otrosDescuentos:
+          type: number
+          format: float
+        otrosTributos:
+          type: number
+          format: float
+        participantes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Client'
+        percepcion:
+          $ref: '#/components/schemas/SalePerception'
+        precioVenta:
+          type: number
+          format: float
+        redondeo:
+          type: number
+          format: float
+        serie:
+          type: string
+        tipoDoc:
+          type: string
+        tipoOperacion:
+          type: string
+        total:
+          type: number
+          format: float
+        totalAnticipos:
+          type: number
+          format: float
+        totalExoneradas:
+          type: number
+          format: float
+        totalExportacion:
+          type: number
+          format: float
+        totalGratuitas:
+          type: number
+          format: float
+        totalGravadas:
+          type: number
+          format: float
+        totalImpuestos:
+          type: number
+          format: float
+        totalInafectas:
+          type: number
+          format: float
+        valorVenta:
+          type: number
+          format: float
+        vendedor:
+          $ref: '#/components/schemas/Client'
+    Legend:
+      type: object
+      properties:
+        codigo:
+          type: string
+        valor:
+          type: string
+    Location:
       type: object
       properties:
         codLocal:
@@ -1242,235 +1424,7 @@ components:
           format: float
         ruc:
           type: string
-        ubigueo:
-          type: string
-    Document:
-      type: object
-      properties:
-        nroDoc:
-          type: string
-        tipoDoc:
-          type: string
-    Driver:
-      type: object
-      properties:
-        apellidos:
-          type: string
-        licencia:
-          type: string
-        nombres:
-          type: string
-        nroDoc:
-          type: string
-        tipo:
-          type: string
-        tipoDoc:
-          type: string
-    EmbededDespatch:
-      type: object
-      properties:
-        llegada:
-          $ref: '#/components/schemas/Direction'
-        modTraslado:
-          type: string
-        nroLicencia:
-          type: string
-        partida:
-          $ref: '#/components/schemas/Direction'
-        pesoBruto:
-          type: number
-          format: float
-        transpCodeAuth:
-          type: string
-        transpMarca:
-          type: string
-        transpPlaca:
-          type: string
-        transportista:
-          $ref: '#/components/schemas/Client'
-        undPesoBruto:
-          type: string
-    Exchange:
-      type: object
-      properties:
-        factor:
-          type: number
-          format: float
-        fecha:
-          type: string
-          format: date-time
-        monedaObj:
-          type: string
-        monedaRef:
-          type: string
-    Invoice:
-      type: object
-      properties:
-        agenteVentas:
-          $ref: '#/components/schemas/Client'
-        anticipos:
-          type: array
-          items:
-            $ref: '#/components/schemas/Prepayment'
-        cargos:
-          type: array
-          items:
-            $ref: '#/components/schemas/Charge'
-        client:
-          $ref: '#/components/schemas/Client'
-        company:
-          $ref: '#/components/schemas/Company'
-        compra:
-          type: string
-        contrato:
-          $ref: '#/components/schemas/Contrato'
-        correlativo:
-          type: string
-        cuotas:
-          type: array
-          items:
-            $ref: '#/components/schemas/Cuota'
-        descuentos:
-          type: array
-          items:
-            $ref: '#/components/schemas/Charge'
-        details:
-          type: array
-          items:
-            $ref: '#/components/schemas/SaleDetail'
-        detraccion:
-          $ref: '#/components/schemas/Detraction'
-        direccionDestino:
-          $ref: '#/components/schemas/Address'
-        direccionEntrega:
-          $ref: '#/components/schemas/Address'
-        fecVencimiento:
-          type: string
-          format: date-time
-        fechaEmision:
-          type: string
-          format: date-time
-        formaPago:
-          $ref: '#/components/schemas/PaymentTerms'
-        guiaEmbebida:
-          $ref: '#/components/schemas/EmbededDespatch'
-        guias:
-          type: array
-          items:
-            $ref: '#/components/schemas/Document'
-        icbper:
-          type: number
-          format: float
-        incoterm:
-          type: string
-        legends:
-          type: array
-          items:
-            $ref: '#/components/schemas/Legend'
-        medioPago:
-          $ref: '#/components/schemas/MedioPago'
-        mtoBaseIsc:
-          type: number
-          format: float
-        mtoBaseIvap:
-          type: number
-          format: float
-        mtoBaseOth:
-          type: number
-          format: float
-        mtoCargos:
-          type: number
-          format: float
-        mtoDescuentos:
-          type: number
-          format: float
-        mtoIGV:
-          type: number
-          format: float
-        mtoIGVGratuitas:
-          type: number
-          format: float
-        mtoISC:
-          type: number
-          format: float
-        mtoImpVenta:
-          type: number
-          format: float
-        mtoIvap:
-          type: number
-          format: float
-        mtoOperExoneradas:
-          type: number
-          format: float
-        mtoOperExportacion:
-          type: number
-          format: float
-        mtoOperGratuitas:
-          type: number
-          format: float
-        mtoOperGravadas:
-          type: number
-          format: float
-        mtoOperInafectas:
-          type: number
-          format: float
-        mtoOtrosTributos:
-          type: number
-          format: float
-        observacion:
-          type: string
-        participantes:
-          type: array
-          items:
-            $ref: '#/components/schemas/Client'
-        perception:
-          $ref: '#/components/schemas/SalePerception'
-        redondeo:
-          type: number
-          format: float
-        relDocs:
-          type: array
-          items:
-            $ref: '#/components/schemas/Document'
-        seller:
-          $ref: '#/components/schemas/Client'
-        serie:
-          type: string
-        subTotal:
-          type: number
-          format: float
-        sumDsctoGlobal:
-          type: number
-          format: float
-        sumOtrosCargos:
-          type: number
-          format: float
-        sumOtrosDescuentos:
-          type: number
-          format: float
-        tipoDoc:
-          type: string
-        tipoMoneda:
-          type: string
-        tipoOperacion:
-          type: string
-        totalAnticipos:
-          type: number
-          format: float
-        totalImpuestos:
-          type: number
-          format: float
-        ublVersion:
-          type: string
-        valorVenta:
-          type: number
-          format: float
-    Legend:
-      type: object
-      properties:
-        code:
-          type: string
-        value:
+        ubigeo:
           type: string
     MedioPago:
       type: object
@@ -1482,13 +1436,18 @@ components:
     Note:
       type: object
       properties:
-        client:
+        baseIsc:
+          type: number
+          format: float
+        baseIvap:
+          type: number
+          format: float
+        baseOtros:
+          type: number
+          format: float
+        cliente:
           $ref: '#/components/schemas/Client'
         codMotivo:
-          type: string
-        company:
-          $ref: '#/components/schemas/Company'
-        compra:
           type: string
         contrato:
           $ref: '#/components/schemas/Contrato'
@@ -1498,14 +1457,16 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Cuota'
-        desMotivo:
-          type: string
-        details:
-          type: array
-          items:
-            $ref: '#/components/schemas/SaleDetail'
         detraccion:
           $ref: '#/components/schemas/Detraction'
+        docAfectado:
+          $ref: '#/components/schemas/Document'
+        docsRelacionados:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+        emisor:
+          $ref: '#/components/schemas/Company'
         fechaEmision:
           type: string
           format: date-time
@@ -1518,86 +1479,75 @@ components:
         icbper:
           type: number
           format: float
-        legends:
+        igv:
+          type: number
+          format: float
+        igvGratuitas:
+          type: number
+          format: float
+        isc:
+          type: number
+          format: float
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleDetail'
+        ivap:
+          type: number
+          format: float
+        leyendas:
           type: array
           items:
             $ref: '#/components/schemas/Legend'
-        mtoBaseIsc:
-          type: number
-          format: float
-        mtoBaseIvap:
-          type: number
-          format: float
-        mtoBaseOth:
-          type: number
-          format: float
-        mtoIGV:
-          type: number
-          format: float
-        mtoIGVGratuitas:
-          type: number
-          format: float
-        mtoISC:
-          type: number
-          format: float
-        mtoImpVenta:
-          type: number
-          format: float
-        mtoIvap:
-          type: number
-          format: float
-        mtoOperExoneradas:
-          type: number
-          format: float
-        mtoOperExportacion:
-          type: number
-          format: float
-        mtoOperGratuitas:
-          type: number
-          format: float
-        mtoOperGravadas:
-          type: number
-          format: float
-        mtoOperInafectas:
-          type: number
-          format: float
-        mtoOtrosTributos:
-          type: number
-          format: float
-        numDocfectado:
+        moneda:
           type: string
+        motivo:
+          type: string
+        ordenCompra:
+          type: string
+        otrosCargos:
+          type: number
+          format: float
+        otrosTributos:
+          type: number
+          format: float
         participantes:
           type: array
           items:
             $ref: '#/components/schemas/Client'
-        perception:
+        percepcion:
           $ref: '#/components/schemas/SalePerception'
+        precioVenta:
+          type: number
+          format: float
         redondeo:
           type: number
           format: float
-        relDocs:
-          type: array
-          items:
-            $ref: '#/components/schemas/Document'
         serie:
-          type: string
-        subTotal:
-          type: number
-          format: float
-        sumOtrosCargos:
-          type: number
-          format: float
-        tipDocAfectado:
           type: string
         tipoDoc:
           type: string
-        tipoMoneda:
-          type: string
+        total:
+          type: number
+          format: float
+        totalExoneradas:
+          type: number
+          format: float
+        totalExportacion:
+          type: number
+          format: float
+        totalGratuitas:
+          type: number
+          format: float
+        totalGravadas:
+          type: number
+          format: float
         totalImpuestos:
           type: number
           format: float
-        ublVersion:
-          type: string
+        totalInafectas:
+          type: number
+          format: float
         valorVenta:
           type: number
           format: float
@@ -1607,11 +1557,11 @@ components:
         fecha:
           type: string
           format: date-time
-        importe:
-          type: number
-          format: float
         moneda:
           type: string
+        monto:
+          type: number
+          format: float
         numero:
           type: integer
     PaymentTerms:
@@ -1627,29 +1577,23 @@ components:
     Perception:
       type: object
       properties:
-        company:
-          $ref: '#/components/schemas/Company'
+        cliente:
+          $ref: '#/components/schemas/Client'
         correlativo:
           type: string
-        details:
-          type: array
-          items:
-            $ref: '#/components/schemas/PerceptionDetail'
+        emisor:
+          $ref: '#/components/schemas/Company'
         fechaEmision:
           type: string
           format: date-time
-        impCobrado:
-          type: number
-          format: float
-        impPercibido:
-          type: number
-          format: float
         indExcepcional:
           type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PerceptionDetail'
         observacion:
           type: string
-        proveedor:
-          $ref: '#/components/schemas/Client'
         redondeo:
           type: number
           format: float
@@ -1660,42 +1604,46 @@ components:
         tasa:
           type: number
           format: float
+        totalCobrado:
+          type: number
+          format: float
+        totalPercibido:
+          type: number
+          format: float
     PerceptionDetail:
       type: object
       properties:
-        cobros:
-          type: array
-          items:
-            $ref: '#/components/schemas/Payment'
+        cobro:
+          $ref: '#/components/schemas/Payment'
         fechaEmision:
           type: string
           format: date-time
         fechaPercepcion:
           type: string
           format: date-time
-        impCobrar:
-          type: number
-          format: float
-        impPercibido:
-          type: number
-          format: float
-        impTotal:
-          type: number
-          format: float
         moneda:
           type: string
-        numDoc:
+        netoCobrar:
+          type: number
+          format: float
+        numero:
           type: string
+        percibido:
+          type: number
+          format: float
         tipoCambio:
-          $ref: '#/components/schemas/Exchange'
+          $ref: '#/components/schemas/ExchangeRate'
         tipoDoc:
           type: string
+        total:
+          type: number
+          format: float
     Prepayment:
       type: object
       properties:
-        nroDocRel:
+        numero:
           type: string
-        tipoDocRel:
+        tipo:
           type: string
         total:
           type: number
@@ -1710,23 +1658,17 @@ components:
     Retention:
       type: object
       properties:
-        company:
-          $ref: '#/components/schemas/Company'
         correlativo:
           type: string
-        details:
-          type: array
-          items:
-            $ref: '#/components/schemas/RetentionDetail'
+        emisor:
+          $ref: '#/components/schemas/Company'
         fechaEmision:
           type: string
           format: date-time
-        impPagado:
-          type: number
-          format: float
-        impRetenido:
-          type: number
-          format: float
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RetentionDetail'
         observacion:
           type: string
         proveedor:
@@ -1741,6 +1683,12 @@ components:
         tasa:
           type: number
           format: float
+        totalPagado:
+          type: number
+          format: float
+        totalRetenido:
+          type: number
+          format: float
     RetentionDetail:
       type: object
       properties:
@@ -1750,51 +1698,60 @@ components:
         fechaRetencion:
           type: string
           format: date-time
-        impPagar:
-          type: number
-          format: float
-        impRetenido:
-          type: number
-          format: float
-        impTotal:
-          type: number
-          format: float
         moneda:
           type: string
-        numDoc:
+        netoPagar:
+          type: number
+          format: float
+        numero:
           type: string
-        pagos:
-          type: array
-          items:
-            $ref: '#/components/schemas/Payment'
+        pago:
+          $ref: '#/components/schemas/Payment'
+        retenido:
+          type: number
+          format: float
         tipoCambio:
-          $ref: '#/components/schemas/Exchange'
+          $ref: '#/components/schemas/ExchangeRate'
         tipoDoc:
           type: string
+        total:
+          type: number
+          format: float
     Reversion:
       type: object
       properties:
-        company:
-          $ref: '#/components/schemas/Company'
         correlativo:
           type: string
-        details:
+        emisor:
+          $ref: '#/components/schemas/Company'
+        fechaDocumentos:
+          type: string
+          format: date-time
+        fechaEmision:
+          type: string
+          format: date-time
+        items:
           type: array
           items:
             $ref: '#/components/schemas/VoidedDetail'
-        fecComunicacion:
-          type: string
-          format: date-time
-        fecGeneracion:
-          type: string
-          format: date-time
     SaleDetail:
       type: object
       properties:
+        afectacionIgv:
+          type: string
         atributos:
           type: array
           items:
             $ref: '#/components/schemas/DetailAttribute'
+        baseIgv:
+          type: number
+          format: float
+        baseIsc:
+          type: number
+          format: float
+        baseOtros:
+          type: number
+          format: float
         cantidad:
           type: number
           format: float
@@ -1802,17 +1759,12 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Charge'
-        codProdGS1:
+        codSunat:
           type: string
-        codProdSunat:
-          type: string
-        codProducto:
+        codigo:
           type: string
         descripcion:
           type: string
-        descuento:
-          type: number
-          format: float
         descuentos:
           type: array
           items:
@@ -1820,6 +1772,8 @@ components:
         factorIcbper:
           type: number
           format: float
+        gtin:
+          type: string
         icbper:
           type: number
           format: float
@@ -1829,28 +1783,7 @@ components:
         isc:
           type: number
           format: float
-        mtoBaseIgv:
-          type: number
-          format: float
-        mtoBaseIsc:
-          type: number
-          format: float
-        mtoBaseOth:
-          type: number
-          format: float
-        mtoPrecioUnitario:
-          type: number
-          format: float
-        mtoValorGratuito:
-          type: number
-          format: float
-        mtoValorUnitario:
-          type: number
-          format: float
-        mtoValorVenta:
-          type: number
-          format: float
-        otroTributo:
+        otrosTributos:
           type: number
           format: float
         porcentajeIgv:
@@ -1859,12 +1792,13 @@ components:
         porcentajeIsc:
           type: number
           format: float
-        porcentajeOth:
+        porcentajeOtros:
           type: number
           format: float
-        tipAfeIgv:
-          type: string
-        tipSisIsc:
+        precioUnitario:
+          type: number
+          format: float
+        sistemaIsc:
           type: string
         totalImpuestos:
           type: number
@@ -1873,21 +1807,30 @@ components:
           $ref: '#/components/schemas/TransporteCarga'
         unidad:
           type: string
+        valorGratuito:
+          type: number
+          format: float
+        valorUnitario:
+          type: number
+          format: float
+        valorVenta:
+          type: number
+          format: float
     SalePerception:
       type: object
       properties:
-        codReg:
+        base:
+          type: number
+          format: float
+        monto:
+          type: number
+          format: float
+        regimen:
           type: string
-        mto:
+        tasa:
           type: number
           format: float
-        mtoBase:
-          type: number
-          format: float
-        mtoTotal:
-          type: number
-          format: float
-        porcentaje:
+        total:
           type: number
           format: float
     Shipment:
@@ -1895,49 +1838,38 @@ components:
       properties:
         aeropuerto:
           $ref: '#/components/schemas/Puerto'
-        autorizacion:
+        autorizacionRemitente:
           $ref: '#/components/schemas/Autorizacion'
-        choferes:
+        bultos:
+          type: integer
+        codMotivo:
+          type: string
+        conductores:
           type: array
           items:
             $ref: '#/components/schemas/Driver'
-        codPuerto:
-          type: string
-        codTraslado:
-          type: string
         contenedores:
           type: array
-          description: 'Cada elemento puede ser un Contenedor {numero, precinto} o un string (precinto, formato anterior).'
           items:
-            oneOf:
-              -
-                type: string
-              -
-                $ref: '#/components/schemas/Contenedor'
-        desTraslado:
-          type: string
-        fecEntregaBienes:
+            $ref: '#/components/schemas/Contenedor'
+        fechaEntrega:
           type: string
           format: date-time
-        fecTraslado:
+        fechaTraslado:
           type: string
           format: date-time
-        indTransbordo:
-          type: boolean
         indicadores:
           type: array
           items:
             type: string
         llegada:
-          $ref: '#/components/schemas/Direction'
-        modTraslado:
+          $ref: '#/components/schemas/Location'
+        modalidad:
           type: string
-        numBultos:
-          type: integer
-        numContenedor:
+        motivo:
           type: string
         partida:
-          $ref: '#/components/schemas/Direction'
+          $ref: '#/components/schemas/Location'
         pesoItems:
           type: number
           format: float
@@ -1950,75 +1882,58 @@ components:
           type: string
         transportista:
           $ref: '#/components/schemas/Transportist'
-        undPesoTotal:
+        unidadPeso:
           type: string
         vehiculo:
           $ref: '#/components/schemas/Vehicle'
     Summary:
       type: object
       properties:
-        company:
-          $ref: '#/components/schemas/Company'
         correlativo:
           type: string
-        details:
+        emisor:
+          $ref: '#/components/schemas/Company'
+        fechaDocumentos:
+          type: string
+          format: date-time
+        fechaEmision:
+          type: string
+          format: date-time
+        items:
           type: array
           items:
             $ref: '#/components/schemas/SummaryDetail'
-        fecGeneracion:
-          type: string
-          format: date-time
-        fecResumen:
-          type: string
-          format: date-time
         moneda:
           type: string
     SummaryDetail:
       type: object
       properties:
-        clienteNombre:
-          type: string
-        clienteNro:
-          type: string
-        clienteTipo:
-          type: string
-        docReferencia:
+        cliente:
+          $ref: '#/components/schemas/Client'
+        docAfectado:
           $ref: '#/components/schemas/Document'
-        estado:
-          type: string
         gratuitas:
           $ref: '#/components/schemas/SummaryGratuitas'
-        mtoIGV:
+        icbper:
           type: number
           format: float
-        mtoISC:
+        igv:
           type: number
           format: float
-        mtoIcbper:
+        isc:
           type: number
           format: float
-        mtoIvap:
+        ivap:
           type: number
           format: float
-        mtoOperExoneradas:
+        numero:
+          type: string
+        operacion:
+          type: string
+        otrosCargos:
           type: number
           format: float
-        mtoOperExportacion:
-          type: number
-          format: float
-        mtoOperGratuitas:
-          type: number
-          format: float
-        mtoOperGravadas:
-          type: number
-          format: float
-        mtoOperInafectas:
-          type: number
-          format: float
-        mtoOtrosCargos:
-          type: number
-          format: float
-        mtoOtrosTributos:
+        otrosTributos:
           type: number
           format: float
         percepcion:
@@ -2026,46 +1941,56 @@ components:
         porcentajeIgv:
           type: number
           format: float
-        serieNro:
-          type: string
         tipoDoc:
           type: string
         total:
           type: number
           format: float
+        totalExoneradas:
+          type: number
+          format: float
+        totalExportacion:
+          type: number
+          format: float
+        totalGravadas:
+          type: number
+          format: float
+        totalInafectas:
+          type: number
+          format: float
     SummaryGratuitas:
       type: object
       properties:
-        mtoExoneradas:
+        exoneradas:
           type: number
           format: float
-        mtoExportacion:
+        exportacion:
           type: number
           format: float
-        mtoGravadas:
+        gravadas:
           type: number
           format: float
-        mtoIgv:
+        igv:
           type: number
           format: float
-        mtoInafectas:
+        inafectas:
           type: number
           format: float
     SummaryPerception:
       type: object
       properties:
-        codReg:
+        base:
+          type: number
+          format: float
+        monto:
+          type: number
+          format: float
+        regimen:
           type: string
-        mto:
-          type: number
-          format: float
-        mtoBase:
-          type: number
-          format: float
-        mtoTotal:
-          type: number
-          format: float
         tasa:
+          type: number
+          format: float
+        total:
           type: number
           format: float
     TramoTransporte:
@@ -2116,35 +2041,27 @@ components:
       properties:
         autorizacion:
           $ref: '#/components/schemas/Autorizacion'
-        choferDoc:
-          type: string
-        choferTipoDoc:
-          type: string
-        nroMtc:
-          type: string
         numDoc:
           type: string
-        placa:
+        razonSocial:
           type: string
-        rznSocial:
+        registroMtc:
           type: string
         tipoDoc:
           type: string
     Vehicle:
       type: object
       properties:
-        codEmisor:
-          type: string
-        nroAutorizacion:
-          type: string
-        nroCirculacion:
-          type: string
+        autorizacion:
+          $ref: '#/components/schemas/Autorizacion'
         placa:
           type: string
         secundarios:
           type: array
           items:
             $ref: '#/components/schemas/Vehicle'
+        tarjetaCirculacion:
+          type: string
     VehiculoTransporte:
       type: object
       properties:
@@ -2164,26 +2081,26 @@ components:
     Voided:
       type: object
       properties:
-        company:
-          $ref: '#/components/schemas/Company'
         correlativo:
           type: string
-        details:
+        emisor:
+          $ref: '#/components/schemas/Company'
+        fechaDocumentos:
+          type: string
+          format: date-time
+        fechaEmision:
+          type: string
+          format: date-time
+        items:
           type: array
           items:
             $ref: '#/components/schemas/VoidedDetail'
-        fecComunicacion:
-          type: string
-          format: date-time
-        fecGeneracion:
-          type: string
-          format: date-time
     VoidedDetail:
       type: object
       properties:
         correlativo:
           type: string
-        desMotivoBaja:
+        motivo:
           type: string
         serie:
           type: string

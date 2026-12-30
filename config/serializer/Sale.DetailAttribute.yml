@@ -1,19 +1,19 @@
 Greenter\Model\Sale\DetailAttribute:
     properties:
-        code:
+        codigo:
             type: string
-        name:
+        nombre:
             type: string
-        value:
+        valor:
             type: string
-        fecInicio:
+        fechaInicio:
             type: DateTime
-        fecFin:
+        horaInicio:
+            type: DateTime
+        fechaFin:
             type: DateTime
         duracion:
             type: int
-        horaInicio:
-            type: DateTime
         cantidad:
             type: float
         unidad:

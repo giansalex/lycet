@@ -4,43 +4,41 @@ Greenter\Model\Sale\SaleDetail:
             type: string
         cantidad:
             type: float
-        codProducto:
+        codigo:
             type: string
-        codProdSunat:
+        codSunat:
             type: string
-        codProdGS1:
+        gtin:
             type: string
         descripcion:
             type: string
-        mtoValorUnitario:
+        valorUnitario:
             type: float
         cargos:
             type: array<Greenter\Model\Sale\Charge>
         descuentos:
             type: array<Greenter\Model\Sale\Charge>
-        descuento:
-            type: float
-        mtoBaseIgv:
+        baseIgv:
             type: float
         porcentajeIgv:
             type: float
         igv:
             type: float
-        tipAfeIgv:
+        afectacionIgv:
             type: string
-        mtoBaseIsc:
+        baseIsc:
             type: float
         porcentajeIsc:
             type: float
         isc:
             type: float
-        tipSisIsc:
+        sistemaIsc:
             type: string
-        mtoBaseOth:
+        baseOtros:
             type: float
-        porcentajeOth:
+        porcentajeOtros:
             type: float
-        otroTributo:
+        otrosTributos:
             type: float
         icbper:
             type: float
@@ -48,11 +46,11 @@ Greenter\Model\Sale\SaleDetail:
             type: float
         totalImpuestos:
             type: float
-        mtoPrecioUnitario:
+        precioUnitario:
             type: float
-        mtoValorVenta:
+        valorVenta:
             type: float
-        mtoValorGratuito:
+        valorGratuito:
             type: float
         atributos:
             type: array<Greenter\Model\Sale\DetailAttribute>

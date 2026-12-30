@@ -1,0 +1,151 @@
+{
+  "tipoDoc": "09",
+  "serie": "T001",
+  "correlativo": "123",
+  "observacion": "NOTA GUIA",
+  "fechaEmision": "2026-12-30T17:34:56+00:00",
+  "emisor": {
+    "ruc": "20123456789",
+    "razonSocial": "GREENTER S.A.C.",
+    "nombreComercial": "GREENTER",
+    "domicilio": {
+      "ubigeo": "150101",
+      "pais": "PE",
+      "departamento": "LIMA",
+      "provincia": "LIMA",
+      "distrito": "LIMA",
+      "urbanizacion": "CASUARINAS",
+      "direccion": "AV NEW DEÁL 123",
+      "codLocal": "0000"
+    },
+    "email": "admin@greenter.com",
+    "telefono": "01-234455"
+  },
+  "destinatario": {
+    "tipoDoc": "6",
+    "numDoc": "20000000001",
+    "razonSocial": "EMPRESA 1 S.A.C.",
+    "domicilio": {
+      "pais": "PE",
+      "direccion": "JR. NIQUEL MZA. F LOTE. 3 URB.  INDUSTRIAL INFAÑTAS - LIMA - LIMA -PERU",
+      "codLocal": "0000"
+    },
+    "email": "client@corp.com",
+    "telefono": "01-445566"
+  },
+  "proveedor": {
+    "tipoDoc": "6",
+    "numDoc": "20000000003",
+    "razonSocial": "GREENTER SA"
+  },
+  "comprador": {
+    "tipoDoc": "6",
+    "numDoc": "20000000004",
+    "razonSocial": "EMPRESA SAC"
+  },
+  "envio": {
+    "codMotivo": "01",
+    "motivo": "VENTA ÚX",
+    "sustentoPeso": "Ninguna",
+    "indicadores": [
+      "SUNAT_Envio_IndicadorTrasladoVehiculoM1L"
+    ],
+    "pesoItems": 10.23,
+    "pesoTotal": 12.5,
+    "unidadPeso": "KGM",
+    "bultos": 2,
+    "modalidad": "01",
+    "fechaTraslado": "2026-12-30T17:34:56+00:00",
+    "contenedores": [
+      {
+        "numero": "1",
+        "precinto": "0000001"
+      },
+      {
+        "numero": "2",
+        "precinto": "0000002"
+      }
+    ],
+    "aeropuerto": {
+      "codigo": "02",
+      "nombre": "Aeropuerto 1"
+    },
+    "transportista": {
+      "tipoDoc": "6",
+      "numDoc": "20000000002",
+      "razonSocial": "TRANSPORTES S.A.C",
+      "registroMtc": "100101"
+    },
+    "vehiculo": {
+      "placa": "AAA-111",
+      "tarjetaCirculacion": "1111",
+      "secundarios": [
+        {
+          "placa": "BBB-111",
+          "tarjetaCirculacion": "33333",
+          "autorizacion": {
+            "entidad": "000001",
+            "numero": "4444"
+          }
+        }
+      ],
+      "autorizacion": {
+        "entidad": "000001",
+        "numero": "2222"
+      }
+    },
+    "conductores": [
+      {
+        "tipo": "Principal",
+        "tipoDoc": "01",
+        "numDoc": "00000011",
+        "nombres": "Juan",
+        "apellidos": "Perez",
+        "licencia": "AAAAA"
+      }
+    ],
+    "llegada": {
+      "ubigeo": "150101",
+      "direccion": "AV LIMA",
+      "codLocal": "00001",
+      "ruc": "20000000001"
+    },
+    "partida": {
+      "ubigeo": "150203",
+      "direccion": "AV ITALIA",
+      "codLocal": "00002",
+      "ruc": "20000000002"
+    }
+  },
+  "docsRelacionados": [
+    {
+      "tipoDesc": "Factura",
+      "tipo": "01",
+      "numero": "F001-1",
+      "rucEmisor": "20111111110"
+    }
+  ],
+  "items": [
+    {
+      "codigo": "PROD1",
+      "descripcion": "PROD 1",
+      "unidad": "ZZ",
+      "cantidad": 2.0,
+      "codSunat": "P001"
+    },
+    {
+      "codigo": "PROD2",
+      "descripcion": "PROD 2",
+      "unidad": "KGM",
+      "cantidad": 0.123456789111,
+      "codSunat": "P002",
+      "atributos": [
+        {
+          "codigo": "01",
+          "nombre": "CONCEPTO",
+          "valor": "TEST"
+        }
+      ]
+    }
+  ]
+}

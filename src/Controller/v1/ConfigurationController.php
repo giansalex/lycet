@@ -102,7 +102,7 @@ class ConfigurationController extends AbstractController
             $company['logo'] = $companies[$ruc]['logo'];
         }
 
-        foreach (['FE_URL', 'RE_URL', 'GUIA_URL', 'AUTH_URL', 'API_URL', 'CLIENT_ID', 'CLIENT_SECRET'] as $key) {
+        foreach (['FE_URL', 'RE_URL', 'AUTH_URL', 'API_URL', 'CLIENT_ID', 'CLIENT_SECRET'] as $key) {
             if (!empty($data[$key])) {
                 $company[$key] = $data[$key];
             }

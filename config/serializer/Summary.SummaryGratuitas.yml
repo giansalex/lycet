@@ -1,12 +1,12 @@
 Greenter\Model\Summary\SummaryGratuitas:
     properties:
-        mtoGravadas:
+        gravadas:
             type: float
-        mtoExoneradas:
+        exoneradas:
             type: float
-        mtoInafectas:
+        inafectas:
             type: float
-        mtoExportacion:
+        exportacion:
             type: float
-        mtoIgv:
+        igv:
             type: float

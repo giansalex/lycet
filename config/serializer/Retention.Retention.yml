@@ -6,7 +6,7 @@ Greenter\Model\Retention\Retention:
             type: string
         fechaEmision:
             type: DateTime
-        company:
+        emisor:
             type: Greenter\Model\Company\Company
         proveedor:
             type: Greenter\Model\Client\Client
@@ -14,15 +14,13 @@ Greenter\Model\Retention\Retention:
             type: string
         tasa:
             type: float
-        impRetenido:
+        totalRetenido:
             type: float
-        impPagado:
+        totalPagado:
             type: float
         observacion:
             type: string
-        details:
-            type: array<Greenter\Model\Retention\RetentionDetail>
-        name:
-            type: string
         redondeo:
             type: float
+        items:
+            type: array<Greenter\Model\Retention\RetentionDetail>

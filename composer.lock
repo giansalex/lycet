@@ -4,32 +4,33 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "002d4eb141630a98fadac638062b8e1e",
+    "content-hash": "43a1bc7998cb64764c8e8f8bc7b17a8e",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
-            "version": "2.0.8",
+            "version": "v3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Bacon/BaconQrCode.git",
-                "reference": "8674e51bb65af933a5ffaf1c308a660387c35c22"
+                "reference": "4da2233e72eeecd9be3b62e0dc2cc9ed8e2e31c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Bacon/BaconQrCode/zipball/8674e51bb65af933a5ffaf1c308a660387c35c22",
-                "reference": "8674e51bb65af933a5ffaf1c308a660387c35c22",
+                "url": "https://api.github.com/repos/Bacon/BaconQrCode/zipball/4da2233e72eeecd9be3b62e0dc2cc9ed8e2e31c2",
+                "reference": "4da2233e72eeecd9be3b62e0dc2cc9ed8e2e31c2",
                 "shasum": ""
             },
             "require": {
                 "dasprid/enum": "^1.0.3",
                 "ext-iconv": "*",
-                "php": "^7.1 || ^8.0"
+                "php": "^8.1"
             },
             "require-dev": {
-                "phly/keep-a-changelog": "^2.1",
-                "phpunit/phpunit": "^7 | ^8 | ^9",
-                "spatie/phpunit-snapshot-assertions": "^4.2.9",
-                "squizlabs/php_codesniffer": "^3.4"
+                "phly/keep-a-changelog": "^2.12",
+                "phpunit/phpunit": "^10.5.11 || ^11.0.4",
+                "spatie/phpunit-snapshot-assertions": "^5.1.5",
+                "spatie/pixelmatch-php": "^1.2.0",
+                "squizlabs/php_codesniffer": "^3.9"
             },
             "suggest": {
                 "ext-imagick": "to generate QR code images"
@@ -56,9 +57,9 @@
             "homepage": "https://github.com/Bacon/BaconQrCode",
             "support": {
                 "issues": "https://github.com/Bacon/BaconQrCode/issues",
-                "source": "https://github.com/Bacon/BaconQrCode/tree/2.0.8"
+                "source": "https://github.com/Bacon/BaconQrCode/tree/v3.1.1"
             },
-            "time": "2022-12-07T17:46:57+00:00"
+            "time": "2026-04-05T21:06:35+00:00"
         },
         {
             "name": "dasprid/enum",
@@ -383,20 +384,20 @@
         },
         {
             "name": "greenter/core",
-            "version": "v5.5.0",
+            "version": "v6.0.0-beta.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thegreenter/core.git",
-                "reference": "2db33567f82db1c9d593e9ce2f4b3a2617683ff4"
+                "reference": "ecf3487e977c5c38a156762977e138794d646123"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thegreenter/core/zipball/2db33567f82db1c9d593e9ce2f4b3a2617683ff4",
-                "reference": "2db33567f82db1c9d593e9ce2f4b3a2617683ff4",
+                "url": "https://api.github.com/repos/thegreenter/core/zipball/ecf3487e977c5c38a156762977e138794d646123",
+                "reference": "ecf3487e977c5c38a156762977e138794d646123",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.4"
+                "php": ">=8.1"
             },
             "require-dev": {
                 "phpunit/phpunit": "^9"
@@ -404,12 +405,13 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "5.0-dev"
+                    "dev-master": "6.0-dev"
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Greenter\\": "src/Core/"
+                    "Greenter\\": "src/Core/",
+                    "Greenter\\Core\\": "src/Contracts/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -431,35 +433,98 @@
             ],
             "support": {
                 "forum": "https://community.greenter.dev/",
-                "source": "https://github.com/thegreenter/core/tree/v5.5.0"
+                "source": "https://github.com/thegreenter/core/tree/v6.0.0-beta.1"
             },
-            "time": "2026-11-27T17:39:28+00:00"
+            "time": "2026-12-29T19:57:30+00:00"
         },
         {
-            "name": "greenter/gre-api",
-            "version": "v1.0.2",
+            "name": "greenter/cpe",
+            "version": "v6.0.0-beta.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thegreenter/gre-api.git",
-                "reference": "81627a3511b98cba7243ee3a60cc66ff4a688f51"
+                "url": "https://github.com/thegreenter/cpe.git",
+                "reference": "6792966a17da5668065032a1c45daa1dabf89173"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thegreenter/gre-api/zipball/81627a3511b98cba7243ee3a60cc66ff4a688f51",
-                "reference": "81627a3511b98cba7243ee3a60cc66ff4a688f51",
+                "url": "https://api.github.com/repos/thegreenter/cpe/zipball/6792966a17da5668065032a1c45daa1dabf89173",
+                "reference": "6792966a17da5668065032a1c45daa1dabf89173",
                 "shasum": ""
             },
             "require": {
-                "ext-curl": "*",
-                "ext-json": "*",
-                "ext-mbstring": "*",
-                "guzzlehttp/guzzle": "^7.3",
-                "guzzlehttp/psr7": "^1.7 || ^2.0",
-                "php": ">=7.4"
+                "ext-openssl": "*",
+                "greenter/core": "^6.0",
+                "greenter/gre-api": "^2.0",
+                "greenter/ws": "^6.0",
+                "greenter/xml": "^6.0",
+                "greenter/xml-utils": "^6.0",
+                "greenter/xmldsig": "^6.0",
+                "guzzlehttp/guzzle": "^7.5 || ^8.0",
+                "php": ">=8.1"
             },
             "require-dev": {
-                "phpstan/phpstan": "^0.12.51",
-                "phpunit/phpunit": "^8.0 || ^9.0"
+                "phpunit/phpunit": "^9"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "6.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Greenter\\Cpe\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Giancarlos Salas",
+                    "email": "giansalex@gmail.com"
+                }
+            ],
+            "description": "Genera, firma y envía comprobantes electrónicos a SUNAT con una sola clase",
+            "homepage": "https://greenter.dev/",
+            "keywords": [
+                "cpe",
+                "facturacion-electronica",
+                "greenter",
+                "sunat"
+            ],
+            "support": {
+                "forum": "https://community.greenter.dev/",
+                "issues": "https://github.com/thegreenter/cpe/issues",
+                "source": "https://github.com/thegreenter/cpe/tree/v6.0.0-beta.1"
+            },
+            "time": "2026-12-29T19:57:31+00:00"
+        },
+        {
+            "name": "greenter/gre-api",
+            "version": "v2.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thegreenter/gre-api.git",
+                "reference": "be3542bbd35a85b1c1bece6253851baed4142380"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thegreenter/gre-api/zipball/be3542bbd35a85b1c1bece6253851baed4142380",
+                "reference": "be3542bbd35a85b1c1bece6253851baed4142380",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "guzzlehttp/guzzle": "^7.5 || ^8.0",
+                "guzzlehttp/psr7": "^2.4.5 || ^3.0",
+                "php": "^8.1",
+                "psr/http-message": "^1.1 || ^2.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^10.5 || ^11.5"
             },
             "type": "library",
             "autoload": {
@@ -477,7 +542,7 @@
                     "email": "me@giansalex.dev"
                 }
             ],
-            "description": "API para nueva plataforma de guia de remision - SUNAT.",
+            "description": "Cliente PHP para la nueva plataforma de Guias de Remision Electronica (GRE) de SUNAT.",
             "homepage": "https://greenter.dev",
             "keywords": [
                 "api",
@@ -487,163 +552,43 @@
             ],
             "support": {
                 "issues": "https://github.com/thegreenter/gre-api/issues",
-                "source": "https://github.com/thegreenter/gre-api/tree/v1.0.2"
+                "source": "https://github.com/thegreenter/gre-api"
             },
-            "time": "2023-01-13T21:00:27+00:00"
-        },
-        {
-            "name": "greenter/htmltopdf",
-            "version": "v5.5.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/thegreenter/htmltopdf.git",
-                "reference": "a6af030e2094779825472bcc1e0a661a581c05a4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/thegreenter/htmltopdf/zipball/a6af030e2094779825472bcc1e0a661a581c05a4",
-                "reference": "a6af030e2094779825472bcc1e0a661a581c05a4",
-                "shasum": ""
-            },
-            "require": {
-                "greenter/core": "^5.0",
-                "mikehaertl/phpwkhtmltopdf": "^2.4",
-                "php": ">=7.4"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^9"
-            },
-            "suggest": {
-                "greenter/report": "Html Reporter"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "5.0-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Greenter\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Giancarlos Salas",
-                    "email": "giansalex@gmail.com"
-                }
-            ],
-            "description": "Greenter Html Report to Pdf using wkhtmltopdf",
-            "homepage": "https://greenter.dev/",
-            "keywords": [
-                "facturacion-electronica",
-                "greenter",
-                "sunat"
-            ],
-            "support": {
-                "forum": "https://community.greenter.dev/",
-                "source": "https://github.com/thegreenter/htmltopdf/tree/v5.5.0"
-            },
-            "time": "2023-01-11T17:16:13+00:00"
-        },
-        {
-            "name": "greenter/lite",
-            "version": "v5.5.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/thegreenter/lite.git",
-                "reference": "ba43f34073dda6c50803aabc311c1956e6190224"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/thegreenter/lite/zipball/ba43f34073dda6c50803aabc311c1956e6190224",
-                "reference": "ba43f34073dda6c50803aabc311c1956e6190224",
-                "shasum": ""
-            },
-            "require": {
-                "ext-dom": "*",
-                "greenter/core": "^5.0",
-                "greenter/ws": "^5.0",
-                "greenter/xml": "^5.0",
-                "greenter/xmldsig": "^5.0 || ^6.0",
-                "php": ">=7.4"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^9"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "5.0-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Greenter\\": "src/Greenter/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Giancarlos Salas",
-                    "email": "giansalex@gmail.com"
-                }
-            ],
-            "description": "Greenter lite version",
-            "homepage": "https://greenter.dev/",
-            "keywords": [
-                "facturacion-electronica",
-                "greenter",
-                "sunat",
-                "xml"
-            ],
-            "support": {
-                "forum": "https://community.greenter.dev/",
-                "issues": "https://github.com/thegreenter/lite/issues",
-                "source": "https://github.com/thegreenter/lite/tree/v5.5.0"
-            },
-            "time": "2026-11-27T17:39:32+00:00"
+            "time": "2026-12-16T00:29:33+00:00"
         },
         {
             "name": "greenter/report",
-            "version": "v5.5.0",
+            "version": "v6.0.0-beta.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thegreenter/report.git",
-                "reference": "a3c7f41675851e0161b2836030cb4daf64eda26e"
+                "reference": "c400eb1975a2aa9361939761e270093e2485461a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thegreenter/report/zipball/a3c7f41675851e0161b2836030cb4daf64eda26e",
-                "reference": "a3c7f41675851e0161b2836030cb4daf64eda26e",
+                "url": "https://api.github.com/repos/thegreenter/report/zipball/c400eb1975a2aa9361939761e270093e2485461a",
+                "reference": "c400eb1975a2aa9361939761e270093e2485461a",
                 "shasum": ""
             },
             "require": {
                 "bacon/bacon-qr-code": "^2.0||^3.0",
-                "greenter/core": "^5.0",
-                "php": ">=7.4",
-                "twig/twig": "^3.11.3"
+                "greenter/core": "^6.0",
+                "greenter/sunat-catalog": "^1.0",
+                "php": ">=8.1",
+                "twig/twig": "^3.31.1"
             },
             "require-dev": {
-                "greenter/data": "^5.0",
                 "phpunit/phpunit": "^9"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "5.0-dev"
+                    "dev-master": "6.0-dev"
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Greenter\\": "src/"
+                    "Greenter\\Report\\": "src/Report/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -666,32 +611,92 @@
             ],
             "support": {
                 "forum": "https://community.greenter.dev/",
-                "source": "https://github.com/thegreenter/report/tree/v5.5.0"
+                "source": "https://github.com/thegreenter/report/tree/v6.0.0-beta.1"
             },
-            "time": "2026-11-27T17:39:31+00:00"
+            "time": "2026-12-29T19:57:32+00:00"
         },
         {
-            "name": "greenter/ws",
-            "version": "v5.5.0",
+            "name": "greenter/sunat-catalog",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thegreenter/ws.git",
-                "reference": "3d3d39dae1298550bb7183596a6e37b53a108cf4"
+                "url": "https://github.com/thegreenter/sunat-catalog.git",
+                "reference": "a3778df7bdaaf96dea74547defa8c4fd0395b246"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thegreenter/ws/zipball/3d3d39dae1298550bb7183596a6e37b53a108cf4",
-                "reference": "3d3d39dae1298550bb7183596a6e37b53a108cf4",
+                "url": "https://api.github.com/repos/thegreenter/sunat-catalog/zipball/a3778df7bdaaf96dea74547defa8c4fd0395b246",
+                "reference": "a3778df7bdaaf96dea74547defa8c4fd0395b246",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "ext-dom": "*",
+                "ext-zip": "*",
+                "phpunit/phpunit": "^9.6"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Greenter\\SunatCatalog\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Giancarlos Salas",
+                    "email": "giansalex@gmail.com"
+                }
+            ],
+            "description": "Catálogos de SUNAT (Anexo 8) y códigos de retorno de los comprobantes electrónicos y la guía de remisión electrónica - Perú",
+            "homepage": "https://greenter.dev/",
+            "keywords": [
+                "catalogos",
+                "facturacion-electronica",
+                "greenter",
+                "peru",
+                "sunat"
+            ],
+            "support": {
+                "forum": "https://community.greenter.dev/",
+                "issues": "https://github.com/thegreenter/sunat-catalog/issues",
+                "source": "https://github.com/thegreenter/sunat-catalog/tree/v1.0.1"
+            },
+            "time": "2026-12-29T17:44:53+00:00"
+        },
+        {
+            "name": "greenter/ws",
+            "version": "v6.0.0-beta.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thegreenter/ws.git",
+                "reference": "ddb73ace917850719b270ade6477e29bad2ced55"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thegreenter/ws/zipball/ddb73ace917850719b270ade6477e29bad2ced55",
+                "reference": "ddb73ace917850719b270ade6477e29bad2ced55",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "ext-soap": "*",
                 "ext-zlib": "*",
-                "greenter/core": "^5.0",
-                "greenter/gre-api": "^1.0",
-                "nelexa/zip": "^4.0",
-                "php": ">=7.4"
+                "greenter/core": "^6.0",
+                "greenter/gre-api": "^2.0",
+                "greenter/xml-utils": "^6.0",
+                "nelexa/zip": "^4.1",
+                "php": ">=8.1"
             },
             "require-dev": {
                 "mockery/mockery": "^1.2",
@@ -703,12 +708,12 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "5.0-dev"
+                    "dev-master": "6.0-dev"
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Greenter\\": "src/"
+                    "Greenter\\Ws\\": "src/Ws/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -731,43 +736,42 @@
             ],
             "support": {
                 "forum": "https://community.greenter.dev/",
-                "source": "https://github.com/thegreenter/ws/tree/v5.5.0"
+                "source": "https://github.com/thegreenter/ws/tree/v6.0.0-beta.1"
             },
-            "time": "2026-11-27T17:39:24+00:00"
+            "time": "2026-12-26T16:45:22+00:00"
         },
         {
             "name": "greenter/xml",
-            "version": "v5.5.0",
+            "version": "v6.0.0-beta.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thegreenter/xml.git",
-                "reference": "95c540d2a1f5e9fd4dd2ee90544db7955f88aa41"
+                "reference": "ead43afc2d7c92203c05814b374ebc43ec66919e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thegreenter/xml/zipball/95c540d2a1f5e9fd4dd2ee90544db7955f88aa41",
-                "reference": "95c540d2a1f5e9fd4dd2ee90544db7955f88aa41",
+                "url": "https://api.github.com/repos/thegreenter/xml/zipball/ead43afc2d7c92203c05814b374ebc43ec66919e",
+                "reference": "ead43afc2d7c92203c05814b374ebc43ec66919e",
                 "shasum": ""
             },
             "require": {
-                "greenter/core": "^5.0",
-                "php": ">=7.4",
-                "twig/twig": "^3.11.3"
+                "greenter/core": "^6.0",
+                "php": ">=8.1",
+                "twig/twig": "^3.31.1"
             },
             "require-dev": {
-                "greenter/data": "^5.0",
-                "greenter/ubl-validator": "^2.3",
+                "greenter/ubl-validator": "^3.0.1",
                 "phpunit/phpunit": "^9"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "5.0-dev"
+                    "dev-master": "6.0-dev"
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Greenter\\": "src/"
+                    "Greenter\\Xml\\": "src/Xml/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -790,28 +794,92 @@
             ],
             "support": {
                 "forum": "https://community.greenter.dev/",
-                "source": "https://github.com/thegreenter/xml/tree/v5.5.0"
+                "source": "https://github.com/thegreenter/xml/tree/v6.0.0-beta.1"
             },
-            "time": "2026-11-27T17:39:30+00:00"
+            "time": "2026-12-29T19:57:32+00:00"
         },
         {
-            "name": "greenter/xmldsig",
-            "version": "v5.1.0",
+            "name": "greenter/xml-utils",
+            "version": "v6.0.0-beta.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thegreenter/xmldsig.git",
-                "reference": "3b70c1b1cd1b2be3693666b91be3e5adff620b76"
+                "url": "https://github.com/thegreenter/xml-utils.git",
+                "reference": "f2f8d7bab879ade7986de16bfaa7558317580a7d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thegreenter/xmldsig/zipball/3b70c1b1cd1b2be3693666b91be3e5adff620b76",
-                "reference": "3b70c1b1cd1b2be3693666b91be3e5adff620b76",
+                "url": "https://api.github.com/repos/thegreenter/xml-utils/zipball/f2f8d7bab879ade7986de16bfaa7558317580a7d",
+                "reference": "f2f8d7bab879ade7986de16bfaa7558317580a7d",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
+                "ext-libxml": "*",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "6.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Greenter\\XmlUtils\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Giancarlos Salas",
+                    "email": "giansalex@gmail.com"
+                }
+            ],
+            "description": "Utilidades XML (UBL) compartidas por los paquetes de Greenter - Facturación Electrónica SUNAT - Perú",
+            "homepage": "https://greenter.dev/",
+            "keywords": [
+                "facturacion-electronica",
+                "greenter",
+                "sunat",
+                "ubl",
+                "xml"
+            ],
+            "support": {
+                "forum": "https://community.greenter.dev/",
+                "issues": "https://github.com/thegreenter/xml-utils/issues",
+                "source": "https://github.com/thegreenter/xml-utils/tree/v6.0.0-beta.1"
+            },
+            "time": "2026-12-29T19:57:32+00:00"
+        },
+        {
+            "name": "greenter/xmldsig",
+            "version": "v6.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thegreenter/xmldsig.git",
+                "reference": "ff33ee593ca1ef06e0119720eac99a70600563ce"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thegreenter/xmldsig/zipball/ff33ee593ca1ef06e0119720eac99a70600563ce",
+                "reference": "ff33ee593ca1ef06e0119720eac99a70600563ce",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-libxml": "*",
                 "ext-openssl": "*",
-                "php": ">=5.5.9"
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^10.5"
             },
             "type": "library",
             "autoload": {
@@ -834,28 +902,28 @@
             ],
             "support": {
                 "issues": "https://github.com/thegreenter/xmldsig/issues",
-                "source": "https://github.com/thegreenter/xmldsig/tree/v5.1.0"
+                "source": "https://github.com/thegreenter/xmldsig/tree/v6.0.1"
             },
-            "time": "2026-10-04T05:40:10+00:00"
+            "time": "2026-12-29T21:06:32+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.0",
+            "version": "7.19.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654"
+                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/f61ba5ea0a55032a55ddbb72cab7d307c1043654",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/aa93127dc199759e92aaba876cea19f9d1631fd7",
+                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.6",
+                "guzzlehttp/promises": "^2.6.5",
+                "guzzlehttp/psr7": "^2.13.9",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -868,7 +936,7 @@
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "ext-curl": "*",
                 "guzzle/client-integration-tests": "3.0.3",
-                "guzzlehttp/test-server": "^0.7",
+                "guzzlehttp/test-server": "^0.8",
                 "php-http/message-factory": "^1.1",
                 "phpunit/phpunit": "^8.5.52 || ^9.6.34",
                 "psr/log": "^1.1 || ^2.0 || ^3.0"
@@ -948,7 +1016,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.2"
             },
             "funding": [
                 {
@@ -964,20 +1032,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T16:49:11+00:00"
+            "time": "2026-12-26T16:10:38+00:00"
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.2",
+            "version": "2.6.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
+                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/293a170c8f93052adda4a6b96d56f50e434fa36e",
+                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e",
                 "shasum": ""
             },
             "require": {
@@ -1032,7 +1100,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.2"
+                "source": "https://github.com/guzzle/promises/tree/2.6.5"
             },
             "funding": [
                 {
@@ -1048,20 +1116,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T03:45:23+00:00"
+            "time": "2026-12-26T16:04:05+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.6",
+            "version": "2.13.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2"
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
-                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/028e99fa327daac5d032c42c70d2f2c3eee69886",
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886",
                 "shasum": ""
             },
             "require": {
@@ -1151,7 +1219,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.6"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.9"
             },
             "funding": [
                 {
@@ -1167,7 +1235,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T23:48:40+00:00"
+            "time": "2026-12-26T16:05:29+00:00"
         },
         {
             "name": "jms/metadata",
@@ -1661,16 +1729,16 @@
         },
         {
             "name": "nelexa/zip",
-            "version": "4.1.0",
+            "version": "4.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Ne-Lexa/php-zip.git",
-                "reference": "e2fb47c8e740d4709c8229973f05070bffa8008e"
+                "reference": "f261542b744ff043d88f829ed1ca33d17da13a18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Ne-Lexa/php-zip/zipball/e2fb47c8e740d4709c8229973f05070bffa8008e",
-                "reference": "e2fb47c8e740d4709c8229973f05070bffa8008e",
+                "url": "https://api.github.com/repos/Ne-Lexa/php-zip/zipball/f261542b744ff043d88f829ed1ca33d17da13a18",
+                "reference": "f261542b744ff043d88f829ed1ca33d17da13a18",
                 "shasum": ""
             },
             "require": {
@@ -1728,9 +1796,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Ne-Lexa/php-zip/issues",
-                "source": "https://github.com/Ne-Lexa/php-zip/tree/4.1.0"
+                "source": "https://github.com/Ne-Lexa/php-zip/tree/4.2.0"
             },
-            "time": "2026-11-05T21:28:38+00:00"
+            "time": "2026-12-27T22:39:15+00:00"
         },
         {
             "name": "nelmio/cors-bundle",
@@ -2687,20 +2755,20 @@
         },
         {
             "name": "symfony/deprecation-contracts",
-            "version": "v2.5.4",
+            "version": "v3.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/deprecation-contracts.git",
-                "reference": "605389f2a7e5625f273b53960dc46aeaf9c62918"
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/605389f2a7e5625f273b53960dc46aeaf9c62918",
-                "reference": "605389f2a7e5625f273b53960dc46aeaf9c62918",
+                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.1"
+                "php": ">=8.1"
             },
             "type": "library",
             "extra": {
@@ -2709,7 +2777,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "2.5-dev"
+                    "dev-main": "3.8-dev"
                 }
             },
             "autoload": {
@@ -2734,7 +2802,7 @@
             "description": "A generic function and convention to trigger deprecation notices",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/deprecation-contracts/tree/v2.5.4"
+                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -2746,11 +2814,15 @@
                     "type": "github"
                 },
                 {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
                     "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-09-25T14:11:13+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/dotenv",
@@ -3920,16 +3992,16 @@
         },
         {
             "name": "symfony/polyfill-mbstring",
-            "version": "v1.43.3",
+            "version": "v1.44.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-mbstring.git",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/122889ed24dc000165bcbfd77ec412f15cbdfc6a",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a",
+                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/405fab322b57b5de45db8af1b1ef00d2190c8637",
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637",
                 "shasum": ""
             },
             "require": {
@@ -3981,7 +4053,7 @@
                 "shim"
             ],
             "support": {
-                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.43.3"
+                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.44.1"
             },
             "funding": [
                 {
@@ -4001,7 +4073,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-28T09:35:49+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/polyfill-php73",
@@ -4824,27 +4896,27 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.11.3",
+            "version": "v3.32.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "3b06600ff3abefaf8ff55d5c336cd1c4253f8c7e"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/3b06600ff3abefaf8ff55d5c336cd1c4253f8c7e",
-                "reference": "3b06600ff3abefaf8ff55d5c336cd1c4253f8c7e",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.2.5",
+                "php": ">=8.1.0",
                 "symfony/deprecation-contracts": "^2.5|^3",
                 "symfony/polyfill-ctype": "^1.8",
-                "symfony/polyfill-mbstring": "^1.3",
-                "symfony/polyfill-php80": "^1.22",
-                "symfony/polyfill-php81": "^1.29"
+                "symfony/polyfill-mbstring": "^1.3"
             },
             "require-dev": {
+                "php-cs-fixer/shim": "^3.0@stable",
+                "phpstan/phpstan": "^2.0@stable",
                 "psr/container": "^1.0|^2.0",
                 "symfony/phpunit-bridge": "^5.4.9|^6.4|^7.0"
             },
@@ -4888,7 +4960,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.11.3"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -4900,7 +4972,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-11-07T12:34:41+00:00"
+            "time": "2026-12-21T07:59:46+00:00"
         }
     ],
     "packages-dev": [
@@ -5136,19 +5208,19 @@
         }
     ],
     "aliases": [],
-    "minimum-stability": "dev",
+    "minimum-stability": "beta",
     "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=7.4",
+        "php": ">=8.1",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-json": "*"
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "7.4.33"
+        "php": "8.1.0"
     },
     "plugin-api-version": "2.6.0"
 }

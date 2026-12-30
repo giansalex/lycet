@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\OpenApi;
 
-use App\Serializer\ContenedorHandler;
 use JMS\Serializer\Metadata\PropertyMetadata;
 use Metadata\MetadataFactoryInterface;
 use Symfony\Component\Yaml\Yaml;
@@ -20,17 +19,6 @@ class OpenApiGenerator
 {
     private const MODEL_NAMESPACE = 'Greenter\\Model\\';
     private const SCHEMA_REF = '#/components/schemas/';
-
-    /**
-     * Tipos de handlers JMS propios (src/Serializer) que no son clases.
-     */
-    private const CUSTOM_TYPES = [
-        ContenedorHandler::TYPE => [
-            'type' => 'array',
-            'description' => 'Cada elemento puede ser un Contenedor {numero, precinto} o un string (precinto, formato anterior).',
-            'items' => ['oneOf' => [['type' => 'string'], ['$ref' => self::SCHEMA_REF . 'Contenedor']]],
-        ],
-    ];
 
     /**
      * @var MetadataFactoryInterface
@@ -132,9 +120,6 @@ class OpenApiGenerator
     private function mapType(array $type, string $context): array
     {
         $name = $type['name'];
-        if (isset(self::CUSTOM_TYPES[$name])) {
-            return self::CUSTOM_TYPES[$name];
-        }
 
         switch ($name) {
             case 'string':

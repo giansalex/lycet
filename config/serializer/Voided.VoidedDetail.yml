@@ -6,5 +6,5 @@ Greenter\Model\Voided\VoidedDetail:
             type: string
         correlativo:
             type: string
-        desMotivoBaja:
+        motivo:
             type: string

@@ -1,14 +1,12 @@
 Greenter\Model\Sale\Detraction:
     properties:
-        percent:
+        porcentaje:
             type: float
-        mount:
+        monto:
             type: float
-        ctaBanco:
+        cuenta:
             type: string
-        codMedioPago:
+        medioPago:
             type: string
-        codBienDetraccion:
+        codBien:
             type: string
-        valueRef:
-            type: float

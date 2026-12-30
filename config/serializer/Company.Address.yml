@@ -1,8 +1,8 @@
 Greenter\Model\Company\Address:
     properties:
-        ubigueo:
+        ubigeo:
             type: string
-        codigoPais:
+        pais:
             type: string
         departamento:
             type: string

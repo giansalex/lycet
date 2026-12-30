@@ -1,12 +1,12 @@
 Greenter\Model\Sale\SalePerception:
     properties:
-        codReg:
+        regimen:
             type: string
-        porcentaje:
+        tasa:
             type: float
-        mtoBase:
+        base:
             type: float
-        mto:
+        monto:
             type: float
-        mtoTotal:
+        total:
             type: float

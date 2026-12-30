@@ -1,10 +1,10 @@
 Greenter\Model\Sale\Charge:
     properties:
-        codTipo:
+        codigo:
             type: string
         factor:
             type: float
         monto:
             type: float
-        montoBase:
+        base:
             type: float
