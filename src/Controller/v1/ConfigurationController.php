@@ -9,6 +9,7 @@
 namespace App\Controller\v1;
 
 use App\Service\ConfigProviderInterface;
+use App\Service\Logo;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -51,6 +52,10 @@ class ConfigurationController extends AbstractController
     public function config(Request $request) : Response
     {
         $data = json_decode($request->getContent(), true);
+
+        if (!empty($data['logo']) && !Logo::isValid(base64_decode($data['logo']))) {
+            return $this->json(['error' => Logo::INVALID_MESSAGE], Response::HTTP_BAD_REQUEST);
+        }
 
         foreach ($data as $key => $value) {
             if (empty($value)) {
@@ -144,20 +149,16 @@ class ConfigurationController extends AbstractController
         }
 
         $imageData = base64_decode($data['logo']);
-        $ext = $this->detectImageExtension($imageData);
-        if ($ext === null) {
-            return $this->json(
-                ['error' => 'Unsupported image format. Use PNG, JPEG, or GIF.'],
-                Response::HTTP_BAD_REQUEST
-            );
+        if (!Logo::isValid($imageData)) {
+            return $this->json(['error' => Logo::INVALID_MESSAGE], Response::HTTP_BAD_REQUEST);
         }
 
-        // Remove old logo if extension changed
+        // Remove old logo if filename changed
         if (!empty($companies[$ruc]['logo'])) {
             @unlink($this->dataPath . DIRECTORY_SEPARATOR . $companies[$ruc]['logo']);
         }
 
-        $logoFilename = $ruc . '-logo.' . $ext;
+        $logoFilename = $ruc . '-logo.jpg';
         file_put_contents(
             $this->dataPath . DIRECTORY_SEPARATOR . $logoFilename,
             $imageData
@@ -231,20 +232,5 @@ class ConfigurationController extends AbstractController
         @unlink($this->dataPath . DIRECTORY_SEPARATOR . $ruc . '-cert.pem');
 
         return $this->json(['ruc' => $ruc, 'message' => 'Company removed']);
-    }
-
-    /**
-     * Detect image extension from binary data using PHP's built-in image functions.
-     */
-    private function detectImageExtension(string $data): ?string
-    {
-        $info = @getimagesizefromstring($data);
-        if ($info === false) {
-            return null;
-        }
-
-        $ext = image_type_to_extension($info[2], false);
-
-        return $ext ?: null;
     }
 }

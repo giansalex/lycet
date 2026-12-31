@@ -84,9 +84,11 @@ El formato de `sunatResponse` y de `/status` no cambia. Diferencias menores:
 - `GUIA_URL` se elimina: las guías se envían a `API_URL`.
 - Las plantillas propias (`TEMPLATESPDF_PATH`) deben usar los nombres nuevos (`doc.mtoIGV` => `doc.igv`).
 - El PDF se genera con [Dompdf](https://github.com/dompdf/dompdf) en lugar de `wkhtmltopdf`: se elimina
-  `WKHTMLTOPDF_PATH`, y se requiere la extensión `gd` para el logo.
+  `WKHTMLTOPDF_PATH`.
+- El logo debe ser **JPG**, así no se necesita la extensión `gd`: `data/logo.png` pasa a ser `data/logo.jpg`, y los logos
+  PNG o GIF de `empresas.json` se deben convertir y subir de nuevo. Con otro formato se responde HTTP 400.
 - Dompdf interpreta el CSS de otra forma y no divide una celda de tabla entre páginas: revisa el PDF de tus plantillas
   propias ([cómo adaptarlas](https://github.com/thegreenter/greenter/blob/master/UPGRADE-6.0.md#greenterhtmltopdf)).
 - Dompdf usa la memoria de PHP: unos 80 MB para 300 líneas y 300 MB para 1000. La imagen Docker define
   `memory_limit = 512M`; en otros servidores, ajústalo si emites comprobantes con muchas líneas.
-- Dompdf no descarga imágenes ni estilos de otra url: inclúyelos en la plantilla (ejm: `data:image/png;base64,...`).
+- Dompdf no descarga imágenes ni estilos de otra url: inclúyelos en la plantilla (ejm: `data:image/jpeg;base64,...`).

@@ -13,11 +13,11 @@ final class PostInstall
 
     private static function copyCertLogo()
     {
-        $logoPath = __DIR__.'/../tests/Resources/logo.png';
+        $logoPath = __DIR__.'/../tests/Resources/logo.jpg';
         $certPath = __DIR__.'/../tests/Resources/SFSCert.pem';
 
         echo 'Copiar certificado, logo para pruebas.'.PHP_EOL;
-        copy($logoPath, __DIR__.'/../data/logo.png');
+        copy($logoPath, __DIR__.'/../data/logo.jpg');
         copy($certPath, __DIR__.'/../data/cert.pem');
     }
 }

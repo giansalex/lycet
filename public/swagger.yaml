@@ -768,6 +768,8 @@ paths:
       responses:
         "200":
           description: 'Operacion exitosa'
+        "400":
+          description: 'El logo no es JPG'
   /sale/qr:
     post:
       tags:
@@ -892,11 +894,13 @@ paths:
               properties:
                 logo:
                   type: string
-                  description: 'Logo codificado en base64'
+                  description: 'Logo JPG codificado en base64'
                   example: '<logo en base64>'
       responses:
         "200":
           description: 'Logo registrado o actualizado correctamente'
+        "400":
+          description: 'El logo falta o no es JPG'
     delete:
       tags:
         - configuration
@@ -2221,7 +2225,7 @@ components:
           description: 'certificado PEM en formato base64'
         logo:
           type: string
-          description: 'logo png en formato base64'
+          description: 'logo JPG en formato base64'
     QrParameter:
       type: object
       properties:

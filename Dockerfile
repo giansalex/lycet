@@ -3,7 +3,7 @@ FROM dunglas/frankenphp:1-php8.3-bookworm AS base
 
 WORKDIR /var/www/html
 
-RUN install-php-extensions gd opcache soap && \
+RUN install-php-extensions opcache soap && \
     mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 FROM base AS build-env

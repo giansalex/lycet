@@ -103,9 +103,14 @@ class DocumentRequest implements DocumentRequestInterface
             $logo = $this->getParameter('logo');
         }
 
+        $logo = $params['system']['logo'] ?? $logo;
+        if (!empty($logo) && !Logo::isValid($logo)) {
+            throw new BadRequestHttpException(Logo::INVALID_MESSAGE);
+        }
+
         $parameters = [
             'system' => [
-                'logo' => $params['system']['logo'] ?? $logo,
+                'logo' => $logo,
                 'hash' => $this->getSunat($document)->sign($document)->hash,
             ],
             'user' => [

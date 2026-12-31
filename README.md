@@ -16,7 +16,7 @@ LIVE (Pruebas)
 
 ## Requerimientos
 - Php 8.1 o superior
-- Php Extensions habilitadas (soap, xml, mbstring, gd, openssl, zlib)
+- Php Extensions habilitadas (soap, xml, mbstring, openssl, zlib)
 - Pem Certificate - [convert pfx to pem](https://github.com/thegreenter/xmldsig/blob/master/CONVERT.md)
 
 ## Pasos
@@ -48,7 +48,7 @@ a continuación.
 ```
 /data
 ├── cert.pem
-├── logo.png
+├── logo.jpg
 ├── empresas.json (opcional para multiples empresas)
 ```
 También puede usar [lycet-ui-config](https://giansalex.github.io/lycet-ui-config/) como interfaz de usuario, siendo mas útil
@@ -74,7 +74,7 @@ curl -X PUT "http://localhost:8000/api/v1/configuration/company/20000000001?toke
 ```bash
 curl -X PUT "http://localhost:8000/api/v1/configuration/company/20000000001/logo?token=123456" \
   -H "Content-Type: application/json" \
-  -d '{"logo": "<logo en base64>"}'
+  -d '{"logo": "<logo .jpg en base64>"}'
 ```
 
 **Eliminar logo:**
@@ -97,13 +97,13 @@ Ejemplo de contenido del archivo `empresas.json`, tambien puede cambiar la URL d
     "SOL_USER": "20000000001MODDATOS",
     "SOL_PASS": "moddatos",
     "certificate": "20000000001-cert.pem",
-    "logo": "20000000001-logo.png"
+    "logo": "20000000001-logo.jpg"
   },
   "20000000002": {
     "SOL_USER": "20000000002MODDATOS",
     "SOL_PASS": "moddatos",
     "certificate": "20000000002-cert.pem",
-    "logo": "20000000002-logo.png",
+    "logo": "20000000002-logo.jpg",
     "FE_URL": "https://my-ose.com/billService",
     "RE_URL": "https://my-ose.com/billService",
     "AUTH_URL": "https://api-test-seguridad.sunat.gob.pe/v1",
