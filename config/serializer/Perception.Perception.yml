@@ -6,25 +6,23 @@ Greenter\Model\Perception\Perception:
             type: string
         fechaEmision:
             type: DateTime
-        company:
+        emisor:
             type: Greenter\Model\Company\Company
-        proveedor:
+        cliente:
             type: Greenter\Model\Client\Client
         regimen:
             type: string
         tasa:
             type: float
-        impPercibido:
+        totalPercibido:
             type: float
-        impCobrado:
+        totalCobrado:
             type: float
         observacion:
             type: string
-        indExcepcional:
-            type: string
-        details:
-            type: array<Greenter\Model\Perception\PerceptionDetail>
-        name:
-            type: string
         redondeo:
             type: float
+        indExcepcional:
+            type: string
+        items:
+            type: array<Greenter\Model\Perception\PerceptionDetail>

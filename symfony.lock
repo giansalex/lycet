@@ -110,15 +110,6 @@
             "./config/packages/jms_serializer.yaml"
         ]
     },
-    "mikehaertl/php-shellcommand": {
-        "version": "1.6.4"
-    },
-    "mikehaertl/php-tmpfile": {
-        "version": "1.2.1"
-    },
-    "mikehaertl/phpwkhtmltopdf": {
-        "version": "2.5.0"
-    },
     "monolog/monolog": {
         "version": "2.3.5"
     },

@@ -9,7 +9,10 @@
 namespace App\Controller\v1;
 
 use App\Service\DocumentRequestInterface;
-use App\Service\SeeFactory;
+use App\Service\ResultConverter;
+use App\Service\SunatFactory;
+use Greenter\Cpe\Service;
+use Greenter\Cpe\Ticket;
 use Greenter\Model\Voided\Reversion;
 use JMS\Serializer\SerializerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -79,21 +82,18 @@ class ReversionController extends AbstractController
      * @Route("/status", methods={"GET"})
      *
      * @param Request $request
-     * @param SeeFactory $factory
+     * @param SunatFactory $factory
+     * @param ResultConverter $converter
      * @return JsonResponse
      */
-    public function status(Request $request, SeeFactory $factory): JsonResponse
+    public function status(Request $request, SunatFactory $factory, ResultConverter $converter): JsonResponse
     {
         $ticket = $request->query->get('ticket');
         if (empty($ticket)) {
             return new JsonResponse(['message' => 'Ticket Requerido'], 400);
         }
-        $see = $factory->build(Reversion::class, $request->query->get('ruc'));
-        $result = $see->getStatus($ticket);
-
-        if ($result->isSuccess()) {
-            $result->setCdrZip(base64_encode($result->getCdrZip()));
-        }
+        $sunat = $factory->build(Service::OtrosCpe, $request->query->get('ruc'));
+        $result = $converter->fromStatus($sunat->status(new Ticket(Service::OtrosCpe, $ticket)));
 
         $json = $this->serializer->serialize($result, 'json');
 

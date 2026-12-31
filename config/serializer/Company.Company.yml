@@ -6,9 +6,9 @@ Greenter\Model\Company\Company:
             type: string
         nombreComercial:
             type: string
-        address:
+        domicilio:
             type: Greenter\Model\Company\Address
         email:
             type: string
-        telephone:
+        telefono:
             type: string

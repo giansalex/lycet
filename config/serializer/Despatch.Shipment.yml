@@ -1,35 +1,31 @@
 Greenter\Model\Despatch\Shipment:
     properties:
-        codTraslado:
+        codMotivo:
             type: string
-        desTraslado:
+        motivo:
             type: string
         sustentoPeso:
             type: string
-        indTransbordo:
-            type: bool
         indicadores:
             type: array<string>
         pesoItems:
             type: float
         pesoTotal:
             type: float
-        undPesoTotal:
+        unidadPeso:
             type: string
-        numBultos:
+        bultos:
             type: int
-        modTraslado:
+        modalidad:
             type: string
-        fecTraslado:
+        fechaTraslado:
             type: DateTime
-        fecEntregaBienes:
+        fechaEntrega:
             type: DateTime
-        numContenedor:
-            type: string
         contenedores:
-            type: ContenedorList
-        codPuerto:
-            type: string
+            type: array<Greenter\Model\Despatch\Contenedor>
+        autorizacionRemitente:
+            type: Greenter\Model\Despatch\Autorizacion
         puerto:
             type: Greenter\Model\Despatch\Puerto
         aeropuerto:
@@ -38,11 +34,9 @@ Greenter\Model\Despatch\Shipment:
             type: Greenter\Model\Despatch\Transportist
         vehiculo:
             type: Greenter\Model\Despatch\Vehicle
-        choferes:
+        conductores:
             type: array<Greenter\Model\Despatch\Driver>
         llegada:
-            type: Greenter\Model\Despatch\Direction
+            type: Greenter\Model\Despatch\Location
         partida:
-            type: Greenter\Model\Despatch\Direction
-        autorizacion:
-            type: Greenter\Model\Despatch\Autorizacion
+            type: Greenter\Model\Despatch\Location

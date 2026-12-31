@@ -4,14 +4,15 @@
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": ">=7.4",
+        "php": ">=8.1",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-json": "*",
-        "greenter/core": "^5.4",
-        "greenter/htmltopdf": "^5.4",
-        "greenter/lite": "^5.4",
-        "greenter/report": "^5.4",
+        "dompdf/dompdf": "^3.1",
+        "greenter/core": "^6.0",
+        "greenter/cpe": "^6.0",
+        "greenter/report": "^6.0",
+        "greenter/ws": "^6.0",
         "jms/serializer-bundle": "^5.0",
         "nelmio/cors-bundle": "^2.1",
         "symfony/console": "5.4.*",
@@ -38,7 +39,7 @@
         },
         "sort-packages": true,
         "platform": {
-            "php": "7.4.33"
+            "php": "8.1.0"
         }
     },
     "autoload": {

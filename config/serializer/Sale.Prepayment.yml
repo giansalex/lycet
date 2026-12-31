@@ -1,8 +1,8 @@
 Greenter\Model\Sale\Prepayment:
     properties:
-        tipoDocRel:
+        tipo:
             type: string
-        nroDocRel:
+        numero:
             type: string
         total:
             type: float

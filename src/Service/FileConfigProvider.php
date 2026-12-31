@@ -23,7 +23,7 @@ class FileConfigProvider implements ConfigProviderInterface
      */
     private $keys = [
         'certificate' => 'cert.pem',
-        'logo' => 'logo.png',
+        'logo' => 'logo.jpg',
         'companies' => 'empresas.json',
     ];
 

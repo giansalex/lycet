@@ -8,18 +8,16 @@
 
 namespace App\Service;
 
+use Greenter\Core\Report\ReportInterface;
+use Greenter\Cpe\DocumentType;
+use Greenter\Cpe\Sunat;
 use Greenter\Model\DocumentInterface;
-use Greenter\Model\Response\BaseResult;
-use Greenter\Model\Response\BillResult;
-use Greenter\Model\Response\SummaryResult;
-use Greenter\Report\ReportInterface;
-use Greenter\Report\XmlUtils;
-use Greenter\See;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**
  * Class DocumentRequest
@@ -57,18 +55,15 @@ class DocumentRequest implements DocumentRequestInterface
     public function send(string $class): Response
     {
         $document = $this->getDocument($class);
-        $company = $document->getCompany();
+        $sunat = $this->getSunat($document);
 
-        $see = $this->getSee($class, $company->getRuc());
-        $result = $see->send($document);
-
-        $this->toBase64Zip($result);
-        $xml = $see->getLastXml();
+        $signed = $sunat->sign($document);
+        $result = $sunat->send($signed);
 
         $data = [
-            'xml' => $xml,
-            'hash' => $this->GetHashFromXml($xml),
-            'sunatResponse' => $result
+            'xml' => $signed->xml,
+            'hash' => $signed->hash,
+            'sunatResponse' => $this->container->get(ResultConverter::class)->fromSend($result)
         ];
 
         return $this->json($data);
@@ -83,12 +78,9 @@ class DocumentRequest implements DocumentRequestInterface
     public function xml(string $class): Response
     {
         $document = $this->getDocument($class);
-        $company = $document->getCompany();
-        $see = $this->getSee($class, $company->getRuc());
+        $signed = $this->getSunat($document)->sign($document);
 
-        $xml  = $see->getXmlSigned($document);
-
-        return $this->file($xml, $document->getName().'.xml', 'text/xml');
+        return $this->file($signed->xml, $signed->name.'.xml', 'text/xml');
     }
 
     /**
@@ -102,7 +94,7 @@ class DocumentRequest implements DocumentRequestInterface
         $document = $this->getDocument($class);
         $params = $this->getKeyContent("parameters");
 
-        $company = $document->getCompany();
+        $company = $document->getEmisor();
         $jsonCompanies = $this->getParameter('companies');
         $ruc = $company->getRuc();
         if (empty($companies) && ($companies = json_decode($jsonCompanies, true)) && array_key_exists($ruc, $companies)) {
@@ -111,12 +103,15 @@ class DocumentRequest implements DocumentRequestInterface
             $logo = $this->getParameter('logo');
         }
 
-        $see = $this->getSee($class, $ruc);
+        $logo = $params['system']['logo'] ?? $logo;
+        if (!empty($logo) && !Logo::isValid($logo)) {
+            throw new BadRequestHttpException(Logo::INVALID_MESSAGE);
+        }
 
         $parameters = [
             'system' => [
-                'logo' => $params['system']['logo'] ?? $logo,
-                'hash' => $this->getHashFromXml($see->getXmlSigned($document)),
+                'logo' => $logo,
+                'hash' => $this->getSunat($document)->sign($document)->hash,
             ],
             'user' => [
                 'header' => '',
@@ -131,20 +126,6 @@ class DocumentRequest implements DocumentRequestInterface
     }
 
     /**
-     * Get Configured See.
-     *
-     * @param string $class
-     * @param string $ruc
-     * @return See
-     */
-    public function getSee(string $class, string $ruc): See
-    {
-        $factory = $this->container->get(SeeFactory::class);
-
-        return $factory->build($class, $ruc);
-    }
-
-    /**
      * Get parsed document.
      *
      * @param string $class
@@ -154,7 +135,19 @@ class DocumentRequest implements DocumentRequestInterface
     {
         $request = $this->requestStack->getCurrentRequest();
 
-        return $this->parser->getObject($request, $class);
+        $document = $this->parser->getObject($request, $class);
+        if ($document->getEmisor() === null) {
+            throw new BadRequestHttpException('El campo "emisor" es obligatorio.');
+        }
+
+        return $document;
+    }
+
+    private function getSunat(DocumentInterface $document): Sunat
+    {
+        $service = DocumentType::of(get_class($document))->service();
+
+        return $this->container->get(SunatFactory::class)->build($service, $document->getEmisor()->getRuc());
     }
 
     /**
@@ -208,26 +201,5 @@ class DocumentRequest implements DocumentRequestInterface
         $config = $this->container->get(FileDataReader::class);
 
         return $config->getContents($filename);
-    }
-
-    private function GetHashFromXml($xml): string
-    {
-        $utils = $this->container->get(XmlUtils::class);
-
-        return $utils->getHashSign($xml);
-    }
-
-    /**
-     * @param $result
-     */
-    private function toBase64Zip(BaseResult $result): void
-    {
-        if ($result->isSuccess() && !($result instanceof SummaryResult)) {
-            /**@var $result BillResult */
-            $zip = $result->getCdrZip();
-            if ($zip) {
-                $result->setCdrZip(base64_encode($zip));
-            }
-        }
     }
 }

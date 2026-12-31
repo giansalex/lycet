@@ -1,6 +1,6 @@
-Greenter\Model\Despatch\Direction:
+Greenter\Model\Despatch\Location:
     properties:
-        ubigueo:
+        ubigeo:
             type: string
         direccion:
             type: string

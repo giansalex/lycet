@@ -48,14 +48,14 @@ class SaleController extends AbstractController
         $obj = json_decode($request->getContent());
         $sale = new BaseSale();
         $sale
-            ->setCompany((new Company())->setRuc($obj->ruc))
+            ->setEmisor((new Company())->setRuc($obj->ruc))
             ->setTipoDoc($obj->tipo)
             ->setSerie($obj->serie)
             ->setCorrelativo($obj->numero)
-            ->setMtoIGV($obj->igv)
-            ->setMtoImpVenta($obj->total)
+            ->setIgv($obj->igv)
+            ->setTotal($obj->total)
             ->setFechaEmision(new \DateTime($obj->emision))
-            ->setClient(
+            ->setCliente(
                 (new Client())
                 ->setTipoDoc($obj->clienteTipo)
                 ->setNumDoc($obj->clienteNumero)

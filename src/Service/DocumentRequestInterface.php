@@ -9,7 +9,6 @@
 namespace App\Service;
 
 use Greenter\Model\DocumentInterface;
-use Greenter\See;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -40,15 +39,6 @@ interface DocumentRequestInterface
      * @return Response
      */
     public function pdf(string $class): Response;
-
-    /**
-     * Get Configured See.
-     *
-     * @param string $class
-     * @param string $ruc
-     * @return See
-     */
-    public function getSee(string $class, string $ruc): See;
 
     /**
      * Get parsed document.

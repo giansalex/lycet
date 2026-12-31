@@ -1,6 +1,5 @@
 # Lycet - Greenter
 [![Symfony](https://github.com/giansalex/lycet/actions/workflows/symfony.yml/badge.svg)](https://github.com/giansalex/lycet/actions/workflows/symfony.yml)
-[![PPM Compatible](https://raw.githubusercontent.com/php-pm/ppm-badge/master/ppm-badge.png)](https://github.com/php-pm/php-pm)
 
 Lycet es un API REST basado en [greenter](https://github.com/thegreenter/greenter) y Symfony Framework, UBL 2.1 es soportado.
 
@@ -13,10 +12,11 @@ LIVE (Pruebas)
 |URL            | https://greenter-lycet.herokuapp.com/|    
 |API TOKEN      | `greenter`                           |
 
+> **Lycet 2.0** usa greenter 6 (beta) y cambia los nombres de los campos del JSON. Si actualizas desde una versión anterior, revisa [UPGRADE-2.0.md](UPGRADE-2.0.md).
+
 ## Requerimientos
-- Php 7.4 o superior
-- Php Extensions habilitadas (soap, xml, openssl, zlib)
-- WkhtmltoPdf executable (PDF report)
+- Php 8.1 o superior
+- Php Extensions habilitadas (soap, xml, mbstring, openssl, zlib)
 - Pem Certificate - [convert pfx to pem](https://github.com/thegreenter/xmldsig/blob/master/CONVERT.md)
 
 ## Pasos
@@ -32,13 +32,11 @@ composer install -o
 En el archivo `.env` ubicado en la raíz del proyecto, podrá cambiar estas configuraciones.
 ```
 ###> greenter/greenter ###
-WKHTMLTOPDF_PATH=full/path/wkhtmltopdf.exe
 CLIENT_TOKEN=123456
 SOL_USER=20000000001MODDATOS
 SOL_PASS=moddatos
 FE_URL=https://e-beta.sunat.gob.pe/ol-ti-itcpfegem-beta/billService
 RE_URL=https://e-beta.sunat.gob.pe/ol-ti-itemision-otroscpe-gem-beta/billService
-GUIA_URL=https://e-beta.sunat.gob.pe/ol-ti-itemision-guia-gem-beta/billService
 ###< greenter/greenter ###
 ```
 
@@ -50,7 +48,7 @@ a continuación.
 ```
 /data
 ├── cert.pem
-├── logo.png
+├── logo.jpg
 ├── empresas.json (opcional para multiples empresas)
 ```
 También puede usar [lycet-ui-config](https://giansalex.github.io/lycet-ui-config/) como interfaz de usuario, siendo mas útil
@@ -76,7 +74,7 @@ curl -X PUT "http://localhost:8000/api/v1/configuration/company/20000000001?toke
 ```bash
 curl -X PUT "http://localhost:8000/api/v1/configuration/company/20000000001/logo?token=123456" \
   -H "Content-Type: application/json" \
-  -d '{"logo": "<logo en base64>"}'
+  -d '{"logo": "<logo .jpg en base64>"}'
 ```
 
 **Eliminar logo:**
@@ -89,9 +87,9 @@ curl -X DELETE "http://localhost:8000/api/v1/configuration/company/20000000001/l
 curl -X DELETE "http://localhost:8000/api/v1/configuration/company/20000000001?token=123456"
 ```
 
-Los campos opcionales (`FE_URL`, `RE_URL`, `GUIA_URL`, `AUTH_URL`, `API_URL`, `CLIENT_ID`, `CLIENT_SECRET`) permiten configurar URLs por empresa. Si no se proporcionan, se usan las del `.env`.
+Los campos opcionales (`FE_URL`, `RE_URL`, `AUTH_URL`, `API_URL`, `CLIENT_ID`, `CLIENT_SECRET`) permiten configurar URLs por empresa. Si no se proporcionan, se usan las del `.env`.
 
-Ejemplo de contenido del archivo `empresas.json`, tambien puede cambiar la URL de los servicios para apuntar a un OSE.
+Ejemplo de contenido del archivo `empresas.json`, tambien puede cambiar la URL de los servicios para apuntar a un OSE (debe ser `https`, salvo en `localhost`).
 
 ```json
 {
@@ -99,16 +97,15 @@ Ejemplo de contenido del archivo `empresas.json`, tambien puede cambiar la URL d
     "SOL_USER": "20000000001MODDATOS",
     "SOL_PASS": "moddatos",
     "certificate": "20000000001-cert.pem",
-    "logo": "20000000001-logo.png"
+    "logo": "20000000001-logo.jpg"
   },
   "20000000002": {
     "SOL_USER": "20000000002MODDATOS",
     "SOL_PASS": "moddatos",
     "certificate": "20000000002-cert.pem",
-    "logo": "20000000002-logo.png",
+    "logo": "20000000002-logo.jpg",
     "FE_URL": "https://my-ose.com/billService",
     "RE_URL": "https://my-ose.com/billService",
-    "GUIA_URL": "https://my-ose.com/billService",
     "AUTH_URL": "https://api-test-seguridad.sunat.gob.pe/v1",
     "API_URL": "https://api-test.sunat.gob.pe/v1",
     "CLIENT_ID": "85e5b0ae-255c-4891-a595-0b98c65c9854",

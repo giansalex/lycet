@@ -4,7 +4,7 @@ Greenter\Model\Despatch\AdditionalDoc:
             type: string
         tipo:
             type: string
-        nro:
+        numero:
             type: string
-        emisor:
+        rucEmisor:
             type: string

@@ -2,15 +2,11 @@ Greenter\Model\Voided\Voided:
     properties:
         correlativo:
             type: string
-        fecGeneracion:
+        fechaDocumentos:
             type: DateTime
-        fecComunicacion:
+        fechaEmision:
             type: DateTime
-        company:
+        emisor:
             type: Greenter\Model\Company\Company
-        details:
+        items:
             type: array<Greenter\Model\Voided\VoidedDetail>
-        xmlId:
-            type: string
-        name:
-            type: string

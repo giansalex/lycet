@@ -1,7 +1,5 @@
 Greenter\Model\Sale\BaseSale:
     properties:
-        ublVersion:
-            type: string
         tipoDoc:
             type: string
         serie:
@@ -10,39 +8,39 @@ Greenter\Model\Sale\BaseSale:
             type: string
         fechaEmision:
             type: DateTime
-        company:
+        emisor:
             type: Greenter\Model\Company\Company
-        client:
+        cliente:
             type: Greenter\Model\Client\Client
-        tipoMoneda:
+        moneda:
             type: string
-        sumOtrosCargos:
+        otrosCargos:
             type: float
-        mtoOperGravadas:
+        totalGravadas:
             type: float
-        mtoOperInafectas:
+        totalInafectas:
             type: float
-        mtoOperExoneradas:
+        totalExoneradas:
             type: float
-        mtoOperExportacion:
+        totalExportacion:
             type: float
-        mtoOperGratuitas:
+        totalGratuitas:
             type: float
-        mtoIGVGratuitas:
+        igvGratuitas:
             type: float
-        mtoIGV:
+        igv:
             type: float
-        mtoBaseIvap:
+        baseIvap:
             type: float
-        mtoIvap:
+        ivap:
             type: float
-        mtoBaseIsc:
+        baseIsc:
             type: float
-        mtoISC:
+        isc:
             type: float
-        mtoBaseOth:
+        baseOtros:
             type: float
-        mtoOtrosTributos:
+        otrosTributos:
             type: float
         icbper:
             type: float
@@ -50,24 +48,22 @@ Greenter\Model\Sale\BaseSale:
             type: float
         redondeo:
             type: float
-        mtoImpVenta:
+        total:
             type: float
-        details:
+        items:
             type: array<Greenter\Model\Sale\SaleDetail>
-        legends:
+        leyendas:
             type: array<Greenter\Model\Sale\Legend>
         guias:
             type: array<Greenter\Model\Sale\Document>
-        relDocs:
+        docsRelacionados:
             type: array<Greenter\Model\Sale\Document>
-        compra:
+        ordenCompra:
             type: string
         formaPago:
             type: Greenter\Model\Sale\PaymentTerms
         cuotas:
             type: array<Greenter\Model\Sale\Cuota>
-        name:
-            type: string
         contrato:
             type: Greenter\Model\Sale\Contrato
         participantes:

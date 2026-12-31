@@ -1,0 +1,88 @@
+{
+  "correlativo": "001",
+  "fechaDocumentos": "2026-12-29T17:34:56+00:00",
+  "fechaEmision": "2026-12-29T17:34:56+00:00",
+  "moneda": "PEN",
+  "emisor": {
+    "ruc": "20123456789",
+    "razonSocial": "GREENTER S.A.C.",
+    "nombreComercial": "GREENTER",
+    "domicilio": {
+      "ubigeo": "150101",
+      "pais": "PE",
+      "departamento": "LIMA",
+      "provincia": "LIMA",
+      "distrito": "LIMA",
+      "urbanizacion": "CASUARINAS",
+      "direccion": "AV NEW DEÁL 123",
+      "codLocal": "0000"
+    },
+    "email": "admin@greenter.com",
+    "telefono": "01-234455"
+  },
+  "items": [
+    {
+      "tipoDoc": "03",
+      "numero": "B001-1",
+      "operacion": "3",
+      "total": 100.0,
+      "porcentajeIgv": 18.0,
+      "totalGravadas": 20.555,
+      "totalInafectas": 24.4,
+      "totalExoneradas": 50.0,
+      "totalExportacion": 10.0,
+      "otrosCargos": 21.0,
+      "igv": 3.6,
+      "cliente": {
+        "tipoDoc": "1",
+        "numDoc": "00000000"
+      }
+    },
+    {
+      "tipoDoc": "07",
+      "numero": "B001-4",
+      "docAfectado": {
+        "tipo": "03",
+        "numero": "0001-122"
+      },
+      "gratuitas": {
+        "gravadas": 10.0
+      },
+      "operacion": "1",
+      "total": 200.0,
+      "porcentajeIgv": 18.0,
+      "totalGravadas": 40.0,
+      "totalInafectas": 120.0,
+      "totalExoneradas": 30.0,
+      "igv": 7.2,
+      "isc": 2.8,
+      "cliente": {
+        "tipoDoc": "1",
+        "numDoc": "00000000"
+      }
+    },
+    {
+      "tipoDoc": "03",
+      "numero": "B001-2",
+      "percepcion": {
+        "regimen": "01",
+        "tasa": 2.0,
+        "base": 100.0,
+        "monto": 2.0,
+        "total": 102.0
+      },
+      "operacion": "1",
+      "total": 100.0,
+      "porcentajeIgv": 18.0,
+      "totalGravadas": 20.555,
+      "totalInafectas": 24.4,
+      "totalExoneradas": 50.0,
+      "otrosCargos": 21.0,
+      "igv": 3.6,
+      "cliente": {
+        "tipoDoc": "1",
+        "numDoc": "00000000"
+      }
+    }
+  ]
+}

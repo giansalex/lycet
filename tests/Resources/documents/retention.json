@@ -1,0 +1,62 @@
+{
+  "serie": "R001",
+  "correlativo": "123",
+  "fechaEmision": "2026-12-30T17:34:56+00:00",
+  "emisor": {
+    "ruc": "20123456789",
+    "razonSocial": "GREENTER S.A.C.",
+    "nombreComercial": "GREENTER",
+    "domicilio": {
+      "ubigeo": "150101",
+      "pais": "PE",
+      "departamento": "LIMA",
+      "provincia": "LIMA",
+      "distrito": "LIMA",
+      "urbanizacion": "CASUARINAS",
+      "direccion": "AV NEW DEÁL 123",
+      "codLocal": "0000"
+    },
+    "email": "admin@greenter.com",
+    "telefono": "01-234455"
+  },
+  "proveedor": {
+    "tipoDoc": "6",
+    "numDoc": "20000000001",
+    "razonSocial": "EMPRESA 1 S.A.C.",
+    "domicilio": {
+      "pais": "PE",
+      "direccion": "JR. NIQUEL MZA. F LOTE. 3 URB.  INDUSTRIAL INFAÑTAS - LIMA - LIMA -PERU",
+      "codLocal": "0000"
+    },
+    "email": "client@corp.com",
+    "telefono": "01-445566"
+  },
+  "regimen": "01",
+  "tasa": 3.0,
+  "totalRetenido": 10.0,
+  "totalPagado": 200.0,
+  "observacion": "NOTA EXTRA",
+  "items": [
+    {
+      "tipoDoc": "01",
+      "numero": "F001-1",
+      "fechaEmision": "2026-12-30T17:34:56+00:00",
+      "total": 210.0,
+      "moneda": "PEN",
+      "pago": {
+        "moneda": "PEN",
+        "monto": 100.0,
+        "fecha": "2026-12-30T17:34:56+00:00"
+      },
+      "fechaRetencion": "2026-12-30T17:34:56+00:00",
+      "retenido": 10.0,
+      "netoPagar": 200.0,
+      "tipoCambio": {
+        "monedaOrigen": "PEN",
+        "monedaDestino": "PEN",
+        "factor": 1.0,
+        "fecha": "2026-12-30T17:34:56+00:00"
+      }
+    }
+  ]
+}

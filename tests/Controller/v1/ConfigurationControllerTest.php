@@ -8,18 +8,7 @@ class ConfigurationControllerTest extends WebTestCase
 {
     private static $dataPath;
 
-    /**
-     * Create a minimal valid 1x1 PNG image.
-     */
-    private static function createMinimalPng(): string
-    {
-        $img = imagecreatetruecolor(1, 1);
-        ob_start();
-        imagepng($img);
-        $data = ob_get_clean();
-        imagedestroy($img);
-        return $data;
-    }
+    private const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 
     public static function setUpBeforeClass(): void
     {
@@ -104,17 +93,41 @@ class ConfigurationControllerTest extends WebTestCase
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['logo' => base64_encode(self::createMinimalPng())])
+            json_encode(['logo' => base64_encode(file_get_contents(__DIR__ . '/../../Resources/logo.jpg'))])
         );
 
         $response = $client->getResponse();
         $this->assertEquals(200, $response->getStatusCode());
 
-        // detectImageExtension returns 'png' for PNG images
-        $this->assertFileExists(self::$dataPath . '/20000000001-logo.png');
+        $this->assertFileExists(self::$dataPath . '/20000000001-logo.jpg');
 
         $companies = json_decode(file_get_contents(self::$dataPath . '/empresas.json'), true);
-        $this->assertEquals('20000000001-logo.png', $companies['20000000001']['logo']);
+        $this->assertEquals('20000000001-logo.jpg', $companies['20000000001']['logo']);
+    }
+
+    /**
+     * @dataProvider logoRequests
+     */
+    public function testRejectsLogoThatIsNotJpg(string $method, string $path)
+    {
+        $client = static::createClient();
+        $client->request(
+            $method,
+            "/api/v1/configuration/$path?token=123456",
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['logo' => self::PNG])
+        );
+
+        $this->assertEquals(400, $client->getResponse()->getStatusCode());
+        $this->assertStringContainsString('JPG', $client->getResponse()->getContent());
+        $this->assertFileExists(self::$dataPath . '/20000000001-logo.jpg');
+    }
+
+    public function logoRequests(): array
+    {
+        return [['POST', ''], ['PUT', 'company/20000000001/logo']];
     }
 
     public function testUpsertCompanyPreservesLogo()
@@ -139,7 +152,7 @@ class ConfigurationControllerTest extends WebTestCase
 
         $companies = json_decode(file_get_contents(self::$dataPath . '/empresas.json'), true);
         $this->assertEquals('20000000001NEWUSER', $companies['20000000001']['SOL_USER']);
-        $this->assertEquals('20000000001-logo.png', $companies['20000000001']['logo']);
+        $this->assertEquals('20000000001-logo.jpg', $companies['20000000001']['logo']);
     }
 
     public function testRemoveCompanyLogo()
@@ -152,7 +165,7 @@ class ConfigurationControllerTest extends WebTestCase
         );
 
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
-        $this->assertFileDoesNotExist(self::$dataPath . '/20000000001-logo.png');
+        $this->assertFileDoesNotExist(self::$dataPath . '/20000000001-logo.jpg');
 
         $companies = json_decode(file_get_contents(self::$dataPath . '/empresas.json'), true);
         $this->assertArrayNotHasKey('logo', $companies['20000000001']);
@@ -203,7 +216,7 @@ class ConfigurationControllerTest extends WebTestCase
 
         // Verify files were cleaned up
         $this->assertFileDoesNotExist(self::$dataPath . '/20000000001-cert.pem');
-        $this->assertFileDoesNotExist(self::$dataPath . '/20000000001-logo.png');
+        $this->assertFileDoesNotExist(self::$dataPath . '/20000000001-logo.jpg');
     }
 
     public function testRemoveCompanyNotFound()

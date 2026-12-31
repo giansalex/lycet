@@ -4,60 +4,45 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use Exception;
+use Dompdf\Dompdf;
+use Dompdf\Options;
+use Greenter\Core\Report\ReportInterface;
 use Greenter\Model\DocumentInterface;
-use Greenter\Report\PdfReport;
-use Greenter\Report\ReportInterface;
 
+/**
+ * Convierte a PDF la representación impresa en HTML.
+ */
 class PdfReportDecorator implements ReportInterface
 {
     /**
-     * @var ReportInterface
+     * Las plantillas miden en px: con el valor por defecto (96) se imprimen más grandes y ocupan más páginas.
      */
-    private $htmlReport;
+    private const DPI = 120;
+
+    private ReportInterface $htmlReport;
+    private string $cacheDir;
 
     /**
-     * @var string
+     * @param string $cacheDir Directorio con permisos de escritura, para las métricas de las fuentes
      */
-    private $wkhtmlBin;
-    /**
-     * @var array
-     */
-    private $options;
-
-    /**
-     * PdfReportDecorator constructor.
-     *
-     * @param ReportInterface $htmlReport
-     * @param string $wkhtmlBin
-     * @param array $options
-     */
-    public function __construct(ReportInterface $htmlReport, string $wkhtmlBin, array $options)
+    public function __construct(ReportInterface $htmlReport, string $cacheDir)
     {
         $this->htmlReport = $htmlReport;
-        $this->wkhtmlBin = $wkhtmlBin;
-        $this->options = $options;
+        $this->cacheDir = $cacheDir;
     }
 
     public function render(DocumentInterface $document, array $parameters = []): ?string
     {
-        $reporter = $this->createPdfReport();
+        $options = new Options();
+        $options->setDefaultPaperSize('a4');
+        $options->setDefaultMediaType('print');
+        $options->setDpi(self::DPI);
+        $options->setFontCache($this->cacheDir);
 
-        $pdf = $reporter->render($document, $parameters);
+        $dompdf = new Dompdf($options);
+        $dompdf->loadHtml((string)$this->htmlReport->render($document, $parameters));
+        $dompdf->render();
 
-        if ($pdf == null) {
-            throw new Exception($reporter->getExporter()->getError());
-        }
-
-        return $pdf;
-    }
-
-    private function createPdfReport(): PdfReport
-    {
-        $pdfReport = new PdfReport($this->htmlReport);
-        $pdfReport->setBinPath($this->wkhtmlBin);
-        $pdfReport->setOptions($this->options);
-
-        return $pdfReport;
+        return $dompdf->output();
     }
 }

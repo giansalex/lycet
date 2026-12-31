@@ -9,7 +9,10 @@
 namespace App\Controller\v1;
 
 use App\Service\DocumentRequestInterface;
-use App\Service\SeeApiFactory;
+use App\Service\ResultConverter;
+use App\Service\SunatFactory;
+use Greenter\Cpe\Service;
+use Greenter\Cpe\Ticket;
 use Greenter\Model\Despatch\Despatch;
 use JMS\Serializer\SerializerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -43,23 +46,9 @@ class DespatchController extends AbstractController
      *
      * @return Response
      */
-    public function send(SeeApiFactory $factory): Response
+    public function send(): Response
     {
-        /** @var \Greenter\Model\Despatch\Despatch $document */
-        $document = $this->document->getDocument(Despatch::class);
-        $see = $factory->build($document->getCompany()->getRuc());
-        $result = $see->send($document);
-
-        $xml = $see->getLastXml();
-
-        $data = [
-            'xml' => $xml,
-            'sunatResponse' => $result
-        ];
-
-        $json = $this->serializer->serialize($data, 'json');
-
-        return new JsonResponse($json, 200, [], true);
+        return $this->document->send(Despatch::class);
     }
 
     /**
@@ -86,21 +75,18 @@ class DespatchController extends AbstractController
      * @Route("/status", methods={"GET"})
      *
      * @param Request $request
-     * @param SeeApiFactory $factory
+     * @param SunatFactory $factory
+     * @param ResultConverter $converter
      * @return JsonResponse
      */
-    public function status(Request $request, SeeApiFactory $factory): JsonResponse
+    public function status(Request $request, SunatFactory $factory, ResultConverter $converter): JsonResponse
     {
         $ticket = $request->query->get('ticket');
         if (empty($ticket)) {
             return new JsonResponse(['message' => 'Ticket Requerido'], 400);
         }
-        $see = $factory->build($request->query->get('ruc'));
-        $result = $see->getStatus($ticket);
-
-        if ($result->isSuccess()) {
-            $result->setCdrZip(base64_encode($result->getCdrZip()));
-        }
+        $sunat = $factory->build(Service::Guia, $request->query->get('ruc'));
+        $result = $converter->fromStatus($sunat->status(new Ticket(Service::Guia, $ticket)));
 
         $json = $this->serializer->serialize($result, 'json');
 

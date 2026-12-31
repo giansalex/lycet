@@ -1,8 +1,8 @@
-Greenter\Model\Retention\Exchange:
+Greenter\Model\Retention\ExchangeRate:
     properties:
-        monedaRef:
+        monedaOrigen:
             type: string
-        monedaObj:
+        monedaDestino:
             type: string
         factor:
             type: float

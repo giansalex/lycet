@@ -2,112 +2,32 @@ Greenter\Model\Sale\Invoice:
     properties:
         tipoOperacion:
             type: string
-        fecVencimiento:
+        fechaVencimiento:
             type: DateTime
-        sumDsctoGlobal:
-            type: float
-        mtoDescuentos:
-            type: float
-        sumOtrosDescuentos:
+        otrosDescuentos:
             type: float
         descuentos:
             type: array<Greenter\Model\Sale\Charge>
         cargos:
             type: array<Greenter\Model\Sale\Charge>
-        mtoCargos:
-            type: float
         totalAnticipos:
             type: float
-        perception:
+        percepcion:
             type: Greenter\Model\Sale\SalePerception
-        guiaEmbebida:
-            type: Greenter\Model\Sale\EmbededDespatch
         anticipos:
             type: array<Greenter\Model\Sale\Prepayment>
         detraccion:
             type: Greenter\Model\Sale\Detraction
-        seller:
+        vendedor:
             type: Greenter\Model\Client\Client
         valorVenta:
             type: float
-        subTotal:
+        precioVenta:
             type: float
         observacion:
             type: string
         direccionEntrega:
             type: Greenter\Model\Company\Address
-        ublVersion:
-            type: string
-        tipoDoc:
-            type: string
-        serie:
-            type: string
-        correlativo:
-            type: string
-        fechaEmision:
-            type: DateTime
-        company:
-            type: Greenter\Model\Company\Company
-        client:
-            type: Greenter\Model\Client\Client
-        tipoMoneda:
-            type: string
-        sumOtrosCargos:
-            type: float
-        mtoOperGravadas:
-            type: float
-        mtoOperInafectas:
-            type: float
-        mtoOperExoneradas:
-            type: float
-        mtoOperExportacion:
-            type: float
-        mtoOperGratuitas:
-            type: float
-        mtoIGVGratuitas:
-            type: float
-        mtoIGV:
-            type: float
-        mtoBaseIvap:
-            type: float
-        mtoIvap:
-            type: float
-        mtoBaseIsc:
-            type: float
-        mtoISC:
-            type: float
-        mtoBaseOth:
-            type: float
-        mtoOtrosTributos:
-            type: float
-        icbper:
-            type: float
-        totalImpuestos:
-            type: float
-        redondeo:
-            type: float
-        mtoImpVenta:
-            type: float
-        details:
-            type: array<Greenter\Model\Sale\SaleDetail>
-        legends:
-            type: array<Greenter\Model\Sale\Legend>
-        guias:
-            type: array<Greenter\Model\Sale\Document>
-        relDocs:
-            type: array<Greenter\Model\Sale\Document>
-        compra:
-            type: string
-        formaPago:
-            type: Greenter\Model\Sale\PaymentTerms
-        cuotas:
-            type: array<Greenter\Model\Sale\Cuota>
-        name:
-            type: string
-        contrato:
-            type: Greenter\Model\Sale\Contrato
-        participantes:
-            type: array<Greenter\Model\Client\Client>
         direccionDestino:
             type: Greenter\Model\Company\Address
         incoterm:
@@ -116,3 +36,71 @@ Greenter\Model\Sale\Invoice:
             type: Greenter\Model\Client\Client
         medioPago:
             type: Greenter\Model\Sale\MedioPago
+        tipoDoc:
+            type: string
+        serie:
+            type: string
+        correlativo:
+            type: string
+        fechaEmision:
+            type: DateTime
+        emisor:
+            type: Greenter\Model\Company\Company
+        cliente:
+            type: Greenter\Model\Client\Client
+        moneda:
+            type: string
+        otrosCargos:
+            type: float
+        totalGravadas:
+            type: float
+        totalInafectas:
+            type: float
+        totalExoneradas:
+            type: float
+        totalExportacion:
+            type: float
+        totalGratuitas:
+            type: float
+        igvGratuitas:
+            type: float
+        igv:
+            type: float
+        baseIvap:
+            type: float
+        ivap:
+            type: float
+        baseIsc:
+            type: float
+        isc:
+            type: float
+        baseOtros:
+            type: float
+        otrosTributos:
+            type: float
+        icbper:
+            type: float
+        totalImpuestos:
+            type: float
+        redondeo:
+            type: float
+        total:
+            type: float
+        items:
+            type: array<Greenter\Model\Sale\SaleDetail>
+        leyendas:
+            type: array<Greenter\Model\Sale\Legend>
+        guias:
+            type: array<Greenter\Model\Sale\Document>
+        docsRelacionados:
+            type: array<Greenter\Model\Sale\Document>
+        ordenCompra:
+            type: string
+        formaPago:
+            type: Greenter\Model\Sale\PaymentTerms
+        cuotas:
+            type: array<Greenter\Model\Sale\Cuota>
+        contrato:
+            type: Greenter\Model\Sale\Contrato
+        participantes:
+            type: array<Greenter\Model\Client\Client>

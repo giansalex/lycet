@@ -4,7 +4,7 @@ Greenter\Model\Despatch\Driver:
             type: string
         tipoDoc:
             type: string
-        nroDoc:
+        numDoc:
             type: string
         nombres:
             type: string

@@ -2,21 +2,21 @@ Greenter\Model\Perception\PerceptionDetail:
     properties:
         tipoDoc:
             type: string
-        numDoc:
+        numero:
             type: string
         fechaEmision:
             type: DateTime
-        impTotal:
+        total:
             type: float
         moneda:
             type: string
-        cobros:
-            type: array<Greenter\Model\Retention\Payment>
+        cobro:
+            type: Greenter\Model\Retention\Payment
         fechaPercepcion:
             type: DateTime
-        impPercibido:
+        percibido:
             type: float
-        impCobrar:
+        netoCobrar:
             type: float
         tipoCambio:
-            type: Greenter\Model\Retention\Exchange
+            type: Greenter\Model\Retention\ExchangeRate

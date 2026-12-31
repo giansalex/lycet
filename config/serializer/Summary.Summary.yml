@@ -2,17 +2,13 @@ Greenter\Model\Summary\Summary:
     properties:
         correlativo:
             type: string
-        fecGeneracion:
+        fechaDocumentos:
             type: DateTime
-        fecResumen:
+        fechaEmision:
             type: DateTime
         moneda:
             type: string
-        company:
+        emisor:
             type: Greenter\Model\Company\Company
-        details:
+        items:
             type: array<Greenter\Model\Summary\SummaryDetail>
-        xmlId:
-            type: string
-        name:
-            type: string
